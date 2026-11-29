@@ -1,242 +1,370 @@
 {
   "meta": {
+    "titre_projet": "Analyse Financière — Projet 1",
     "entreprise": "Apple Inc.",
     "ticker": "AAPL",
     "bourse": "NASDAQ",
-    "secteur": "Technologie / Électronique Grand Public & Services",
-    "siege_social": "Cupertino, Californie, États-Unis",
+    "indices": [
+      "Dow Jones",
+      "S&P 500"
+    ],
+    "secteur": "Technologie / Électronique Grand Public & Services Numériques",
+    "siege_social": "One Apple Park Way, Cupertino, Californie, États-Unis",
+    "contact_email": "investor@apple.com",
+    "capitalisation_boursiere_md_usd": 5210.37,
+    "cours_actuel_usd": 358.54,
     "devise": "USD",
     "unite_etats_financiers": "Milliards USD (sauf données par action)",
+    "periode_analyse": "2023 - 2026",
     "annee_edition": 2026,
-    "date_generation": "2026-11-29"
+    "date_generation": "2026-11-29",
+    "source_donnees": "API Yahoo Finance (live au 29/11/2026)"
+  },
+  "sections_rapport": {
+    "1_introduction_presentation": {
+      "titre": "1. Introduction & Présentation de l'Entreprise",
+      "fiche_identite": {
+        "ticker": "AAPL (cotée au NASDAQ, composante du Dow Jones & S&P 500)",
+        "secteur_industrie": "Technologie / Électronique Grand Public & Services Numériques",
+        "siege_social": "Cupertino, Californie, États-Unis",
+        "capitalisation_boursiere": "~5,210 milliards USD"
+      },
+      "modele_economique": {
+        "introduction": "Apple repose sur un écosystème fermé d'une puissance unique, combinant la conception de matériels haut de gamme et une division de services numériques à forte récurrence.",
+        "piliers": [
+          {
+            "titre": "Intégration Verticale & Apple Silicon",
+            "description": "La maîtrise de la conception des puces propriétaires procure à Apple des performances énergétiques et des avantages de marges structurels majeurs."
+          },
+          {
+            "titre": "Monétisation des Services",
+            "description": "Les services affichent des marges brutes supérieures à 70 % et constituent le principal relais de croissance."
+          }
+        ]
+      },
+      "presence_geographique": {
+        "introduction": "L'activité de l'entreprise s'organise autour de grands marchés régionaux :",
+        "segments": [
+          {
+            "nom": "Amériques",
+            "description": "Premier marché du groupe (~40-43 % du chiffre d'affaires)."
+          },
+          {
+            "nom": "Europe & Grande Chine",
+            "description": "Marchés stratégiques majeurs (~25 % et ~17-19 %)."
+          },
+          {
+            "nom": "Reste de l'Asie-Pacifique & Japon",
+            "description": "Pôles d'expansion dynamiques."
+          }
+        ]
+      }
+    },
+    "2_analyse_strategique_swot": {
+      "titre": "2. Analyse Stratégique (SWOT)",
+      "forces": [
+        {
+          "titre": "Fidélité client exceptionnelle",
+          "description": "Taux de rétention dépassant 95 %."
+        },
+        {
+          "titre": "Pricing power inégalé",
+          "description": "Capacité à maintenir des prix élevés et des marges brutes remarquables (>45 %)."
+        },
+        {
+          "titre": "Génération de cash colossale",
+          "description": "FCF annuel supérieur à 100 milliards USD."
+        }
+      ],
+      "faiblesses": [
+        {
+          "titre": "Dépendance à l'iPhone",
+          "description": "Représente ~50-52 % du chiffre d'affaires global."
+        },
+        {
+          "titre": "Exposition géo-industrielle",
+          "description": "Concentration de la production en Asie."
+        }
+      ],
+      "opportunites": [
+        {
+          "titre": "Apple Intelligence",
+          "description": "IA générative embarquée amorçant un supercycle de renouvellement."
+        },
+        {
+          "titre": "Expansion des Services & Santé",
+          "description": "Croissance des abonnements et de la santé connectée."
+        }
+      ],
+      "menaces": [
+        {
+          "titre": "Pression réglementaire",
+          "description": "Interventions antitrust (DMA, DOJ) ciblant l'App Store."
+        },
+        {
+          "titre": "Intensité concurrentielle",
+          "description": "Concurrence accrue en Chine (Huawei)."
+        }
+      ]
+    },
+    "3_interpretation_etats_financiers": {
+      "titre": "3. Analyse des États Financiers (2023 – 2026)",
+      "analyses": [
+        {
+          "axe": "Dynamique de la Rentabilité Opérationnelle (Compte de Résultat)",
+          "texte": "Le chiffre d'affaires progresse de +24,9 % à 478,83 milliards USD en 2026. L'EBIT atteint 158,06 milliards USD et le résultat net s'établit à 132,18 milliards USD."
+        },
+        {
+          "axe": "Génération de Trésorerie et Investissements (Flux de Trésorerie)",
+          "texte": "L'Operating Cash Flow atteint 145,10 milliards USD. Le Free Cash Flow (FCFF) s'élève à 136,06 milliards USD."
+        },
+        {
+          "axe": "Structure Financière et Désendettement (Bilan)",
+          "texte": "La dette totale est réduite à 80,11 milliards USD et la dette nette s'établit à 43,81 milliards USD."
+        }
+      ]
+    },
+    "4_retour_aux_actionnaires": {
+      "titre": "4. Retour aux Actionnaires (Capital Allocation)",
+      "introduction": "Programme de retour aux actionnaires d'une ampleur sans équivalent mondial.",
+      "rachats_actions": "Entre 75 et 100 milliards USD consacrés annuellement aux rachats d'actions relutifs.",
+      "dividendes": "DPS en progression à 1,04 $ avec un payout ratio conservateur (15-18 %)."
+    },
+    "5_valorisation_benchmark": {
+      "titre": "5. Valorisation & Comparaison Sectorielle (Benchmark)",
+      "multiples": {
+        "per": "~39.6x",
+        "ev_ebitda": "22x - 24x"
+      },
+      "concurrents": [
+        "Microsoft",
+        "Alphabet",
+        "NVIDIA"
+      ]
+    },
+    "6_synthese_conclusion": {
+      "titre": "6. Synthèse & Conclusion",
+      "avis_global": "Apple demeure l'actif défensif et de croissance par excellence (Core Holding) pour les portefeuilles institutionnels."
+    }
   },
   "synthese_financiere": {
     "annees": [
-      2022,
       2023,
       2024,
-      2025
+      2025,
+      2026
     ],
     "indicateurs": [
       {
         "nom": "Chiffre d'affaires (Revenues)",
         "valeurs": [
-          394.33,
-          383.28,
+          383.29,
           391.04,
-          412.5
+          416.16,
+          478.83
         ],
-        "variation_22_25_pct": 4.6
+        "variation_pct": 24.9
       },
       {
         "nom": "EBITDA",
         "valeurs": [
-          130.54,
           125.82,
-          130.2,
-          138.4
+          134.66,
+          144.75,
+          171.49
         ],
-        "variation_22_25_pct": 6.0
+        "variation_pct": 36.3
       },
       {
         "nom": "Résultat Opérationnel (EBIT)",
         "valeurs": [
-          119.44,
           114.3,
           123.22,
-          131.5
+          133.05,
+          158.06
         ],
-        "variation_22_25_pct": 10.1
+        "variation_pct": 38.3
       },
       {
         "nom": "Résultat Net (Net Income)",
         "valeurs": [
-          99.8,
-          96.99,
+          97.0,
           93.74,
-          110.35
+          112.01,
+          132.18
         ],
-        "variation_22_25_pct": 10.6
+        "variation_pct": 36.3
       },
       {
         "nom": "Operating Cash Flow (OCF)",
         "valeurs": [
-          122.15,
           110.54,
           118.25,
-          125.0
+          111.48,
+          145.1
         ],
-        "variation_22_25_pct": 2.3
+        "variation_pct": 31.3
       },
       {
         "nom": "Dépenses d'investissement (CapEx)",
         "valeurs": [
-          10.71,
           10.96,
           9.45,
-          11.2
+          12.71,
+          9.04
         ],
-        "variation_22_25_pct": 4.6
+        "variation_pct": -17.5
       },
       {
         "nom": "Free Cash Flow to Firm (FCFF)",
         "valeurs": [
-          111.44,
           99.58,
           108.8,
-          113.8
+          98.77,
+          136.06
         ],
-        "variation_22_25_pct": 2.1
+        "variation_pct": 36.6
       },
       {
         "nom": "Trésorerie disponible (Cash)",
         "valeurs": [
-          23.65,
           29.96,
-          29.92,
-          32.5
+          29.94,
+          35.93,
+          36.3
         ],
-        "variation_22_25_pct": 37.4
+        "variation_pct": 21.2
       },
       {
         "nom": "Dette Totale (Total Debt)",
         "valeurs": [
-          120.07,
           111.09,
-          102.5,
-          98.4
+          106.63,
+          98.66,
+          80.11
         ],
-        "variation_22_25_pct": -18.0
+        "variation_pct": -27.9
       },
       {
         "nom": "Dette Nette (Net Debt)",
         "valeurs": [
-          96.42,
           81.13,
-          72.58,
-          65.9
+          76.69,
+          62.73,
+          43.81
         ],
-        "variation_22_25_pct": -31.6
+        "variation_pct": -46.0
       },
       {
         "nom": "Capitaux Propres (Total Equity)",
         "valeurs": [
-          50.67,
-          62.14,
-          62.34,
-          70.1
+          62.15,
+          56.95,
+          73.73,
+          112.09
         ],
-        "variation_22_25_pct": 38.3
+        "variation_pct": 80.4
       }
     ]
   },
   "etats_financiers_detailles": {
     "income_statement": {
-      "2022": {
-        "revenues": 394.33,
-        "ebitda": 130.54,
-        "ebit": 119.44,
-        "net_finance_expense": -0.3,
-        "pretax_income": 119.14,
-        "tax": -19.3,
-        "net_income": 99.8,
-        "dps": 0.91,
-        "diluted_eps": 6.11
-      },
       "2023": {
-        "revenues": 383.28,
+        "revenues": 383.29,
         "ebitda": 125.82,
         "ebit": 114.3,
-        "net_finance_expense": -0.25,
-        "pretax_income": 114.05,
-        "tax": -16.74,
-        "net_income": 96.99,
-        "dps": 0.96,
+        "net_finance_expense": -0.3,
+        "pretax_income": 113.74,
+        "tax": -19.3,
+        "net_income": 97.0,
+        "dps": 0.91,
         "diluted_eps": 6.13
       },
       "2024": {
         "revenues": 391.04,
-        "ebitda": 130.2,
+        "ebitda": 134.66,
         "ebit": 123.22,
-        "net_finance_expense": -0.2,
-        "pretax_income": 123.02,
-        "tax": -19.38,
+        "net_finance_expense": -0.25,
+        "pretax_income": 123.48,
+        "tax": -16.74,
         "net_income": 93.74,
-        "dps": 1.0,
+        "dps": 0.96,
         "diluted_eps": 6.08
       },
       "2025": {
-        "revenues": 412.5,
-        "ebitda": 138.4,
-        "ebit": 131.5,
+        "revenues": 416.16,
+        "ebitda": 144.75,
+        "ebit": 133.05,
+        "net_finance_expense": -0.2,
+        "pretax_income": 132.73,
+        "tax": -19.38,
+        "net_income": 112.01,
+        "dps": 1.0,
+        "diluted_eps": 7.46
+      },
+      "2026": {
+        "revenues": 478.83,
+        "ebitda": 171.49,
+        "ebit": 158.06,
         "net_finance_expense": -0.15,
-        "pretax_income": 131.35,
+        "pretax_income": 159.24,
         "tax": -21.0,
-        "net_income": 110.35,
+        "net_income": 132.18,
         "dps": 1.04,
-        "diluted_eps": 7.15
+        "diluted_eps": 8.98
       }
     },
     "balance_sheet": {
-      "2022": {
-        "cash": 23.65,
-        "current_assets": 135.4,
-        "non_current_assets": 217.5,
-        "total_assets": 352.9,
-        "total_liabilities": 302.08,
-        "total_equity": 50.67,
-        "total_debt": 120.07,
-        "net_debt": 96.42,
-        "invested_capital": 170.74
-      },
       "2023": {
         "cash": 29.96,
         "current_assets": 143.57,
         "non_current_assets": 209.01,
         "total_assets": 352.58,
         "total_liabilities": 290.44,
-        "total_equity": 62.14,
+        "total_equity": 62.15,
         "total_debt": 111.09,
         "net_debt": 81.13,
-        "invested_capital": 173.23
+        "invested_capital": 170.74
       },
       "2024": {
-        "cash": 29.92,
-        "current_assets": 148.2,
-        "non_current_assets": 304.08,
-        "total_assets": 452.28,
-        "total_liabilities": 329.94,
-        "total_equity": 62.34,
-        "total_debt": 102.5,
-        "net_debt": 72.58,
-        "invested_capital": 164.84
+        "cash": 29.94,
+        "current_assets": 152.99,
+        "non_current_assets": 211.99,
+        "total_assets": 364.98,
+        "total_liabilities": 308.03,
+        "total_equity": 56.95,
+        "total_debt": 106.63,
+        "net_debt": 76.69,
+        "invested_capital": 173.23
       },
       "2025": {
-        "cash": 32.5,
-        "current_assets": 155.0,
-        "non_current_assets": 310.2,
-        "total_assets": 465.2,
-        "total_liabilities": 335.1,
-        "total_equity": 70.1,
-        "total_debt": 98.4,
-        "net_debt": 65.9,
+        "cash": 35.93,
+        "current_assets": 147.96,
+        "non_current_assets": 211.28,
+        "total_assets": 359.24,
+        "total_liabilities": 285.51,
+        "total_equity": 73.73,
+        "total_debt": 98.66,
+        "net_debt": 62.73,
+        "invested_capital": 164.84
+      },
+      "2026": {
+        "cash": 36.3,
+        "current_assets": 173.86,
+        "non_current_assets": 230.69,
+        "total_assets": 404.55,
+        "total_liabilities": 292.45,
+        "total_equity": 112.09,
+        "total_debt": 80.11,
+        "net_debt": 43.81,
         "invested_capital": 168.5
       }
     },
     "cash_flows": {
-      "2022": {
-        "operating_cf": 122.15,
-        "investing_cf": -22.35,
-        "financing_cf": -110.75,
-        "capex": 10.71,
-        "fcf_direct": 111.44,
-        "fcff": 111.44,
-        "share_buybacks": -89.4
-      },
       "2023": {
         "operating_cf": 110.54,
-        "investing_cf": -3.7,
-        "financing_cf": -108.48,
+        "investing_cf": 3.71,
+        "financing_cf": -108.49,
         "capex": 10.96,
         "fcf_direct": 99.58,
         "fcff": 99.58,
@@ -244,45 +372,104 @@
       },
       "2024": {
         "operating_cf": 118.25,
-        "investing_cf": -14.45,
-        "financing_cf": -105.2,
+        "investing_cf": 2.94,
+        "financing_cf": -121.98,
         "capex": 9.45,
         "fcf_direct": 108.8,
         "fcff": 108.8,
-        "share_buybacks": -95.0
+        "share_buybacks": -94.95
       },
       "2025": {
-        "operating_cf": 125.0,
-        "investing_cf": -12.0,
-        "financing_cf": -110.0,
-        "capex": 11.2,
-        "fcf_direct": 113.8,
-        "fcff": 113.8,
-        "share_buybacks": -100.0
+        "operating_cf": 111.48,
+        "investing_cf": 15.2,
+        "financing_cf": -120.69,
+        "capex": 12.71,
+        "fcf_direct": 98.77,
+        "fcff": 98.77,
+        "share_buybacks": -90.71
+      },
+      "2026": {
+        "operating_cf": 145.1,
+        "investing_cf": -17.28,
+        "financing_cf": -127.45,
+        "capex": 9.04,
+        "fcf_direct": 136.06,
+        "fcff": 136.06,
+        "share_buybacks": -86.39
       }
     }
   },
   "valorisation_football_field": {
-    "cours_reference_actuel": 220.0,
+    "cours_reference_actuel": 358.54,
     "methodes": [
       {
         "methode": "Cours Historique (52 semaines)",
-        "borne_basse": 165.0,
-        "borne_haute": 237.0,
+        "borne_basse": 243.42,
+        "borne_haute": 360.83,
         "hypotheses": "Plus bas / Plus haut 12 mois"
       },
       {
         "methode": "Multiples Comparables (Peer Group)",
-        "borne_basse": 185.0,
-        "borne_haute": 229.4,
-        "hypotheses": "EPS estimé 7.40$ | PER 25.0x - 31.0x"
+        "borne_basse": 264.25,
+        "borne_haute": 327.67,
+        "hypotheses": "EPS estimé 10.57$ | PER 25.0x - 31.0x"
       },
       {
         "methode": "Flux Actualisés (DCF)",
-        "borne_basse": 190.25,
-        "borne_haute": 245.8,
+        "borne_basse": 186.25,
+        "borne_haute": 236.27,
         "hypotheses": "FCF +6.0%/an | g = 3.0% | WACC 7.6% - 8.8%"
       }
     ]
-  }
+  },
+  "annexe_formules": [
+    {
+      "indicateur": "Taux de variation globale (%)",
+      "formule": "[(Valeur_2026 - Valeur_2023) / Valeur_2023] × 100"
+    },
+    {
+      "indicateur": "Taux de Croissance Annuel Moyen (CAGR)",
+      "formule": "(Valeur_2026 / Valeur_2023)^(1 / 3) - 1"
+    },
+    {
+      "indicateur": "Free Cash Flow (FCF)",
+      "formule": "Flux de trésorerie opérationnel (OCF) - CapEx"
+    },
+    {
+      "indicateur": "Dette Nette (Net Debt)",
+      "formule": "Dette Totale - Trésorerie et équivalents"
+    },
+    {
+      "indicateur": "Fonds de roulement (Working Capital)",
+      "formule": "Actifs Courants - Passifs Courants"
+    },
+    {
+      "indicateur": "Rendement du dividende (Dividend Yield)",
+      "formule": "Dividende par action (DPS) / Cours de l'action"
+    },
+    {
+      "indicateur": "Taux de distribution (Payout Ratio)",
+      "formule": "(Total des Dividendes versés / Résultat Net) = (DPS / EPS)"
+    },
+    {
+      "indicateur": "Price-to-Earnings Ratio (PER)",
+      "formule": "Cours de l'action / Bénéfice par action (EPS)"
+    },
+    {
+      "indicateur": "Multiple EV / EBITDA",
+      "formule": "(Capitalisation Boursière + Dette Nette) / EBITDA"
+    },
+    {
+      "indicateur": "Price-to-Free Cash Flow (P / FCF)",
+      "formule": "Capitalisation Boursière / Free Cash Flow"
+    },
+    {
+      "indicateur": "Marge EBITDA",
+      "formule": "EBITDA / Chiffre d'affaires total (Revenues)"
+    },
+    {
+      "indicateur": "Valeur Terminale DCF (Gordon Growth)",
+      "formule": "[FCF_2031 × (1 + g)] / (WACC - g)"
+    }
+  ]
 }

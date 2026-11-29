@@ -1,0 +1,96 @@
+{
+    "generated_at": "2026-11-29 10:53:47",
+    "total_companies": 10,
+    "audits": [
+        {
+            "ticker": "AAPL",
+            "name": "Apple Inc.",
+            "currency": "USD",
+            "json_file": "apple_analyse_2026.json",
+            "excel_file": "Apple_Analyse_Financiere_Complete_v2.xlsx",
+            "word_file": "Apple_analyse_2026.docx",
+            "script": "audit_aapl.py"
+        },
+        {
+            "ticker": "AMZN",
+            "name": "Amazon.com, Inc.",
+            "currency": "USD",
+            "json_file": "amazon_analyse_2026.json",
+            "excel_file": "Amazon_Analyse_Financiere_Complete_v2.xlsx",
+            "word_file": "Amazon_analyse_2026.docx",
+            "script": "audit_amzn.py"
+        },
+        {
+            "ticker": "ASML",
+            "name": "ASML Holding N.V.",
+            "currency": "EUR",
+            "json_file": "asml_analyse_2026.json",
+            "excel_file": "ASML_Analyse_Financiere_Complete_v2.xlsx",
+            "word_file": "ASML_analyse_2026.docx",
+            "script": "audit_asml.py"
+        },
+        {
+            "ticker": "JPM",
+            "name": "JPMorgan Chase & Co.",
+            "currency": "USD",
+            "json_file": "jpmorgan_analyse_2026.json",
+            "excel_file": "JPMorgan_Analyse_Financiere_Complete_v2.xlsx",
+            "word_file": "JPMorgan_analyse_2026.docx",
+            "script": "audit_jpm.py"
+        },
+        {
+            "ticker": "KO",
+            "name": "The Coca-Cola Company",
+            "currency": "USD",
+            "json_file": "cocacola_analyse_2026.json",
+            "excel_file": "CocaCola_Analyse_Financiere_Complete_v2.xlsx",
+            "word_file": "CocaCola_analyse_2026.docx",
+            "script": "audit_ko.py"
+        },
+        {
+            "ticker": "LVMH",
+            "name": "LVMH Moët Hennessy Louis Vuitton SE",
+            "currency": "EUR",
+            "json_file": "lvmh_analyse_2026.json",
+            "excel_file": "LVMH_Analyse_Financiere_Complete_v2.xlsx",
+            "word_file": "LVMH_analyse_2026.docx",
+            "script": "audit_lvmh.py"
+        },
+        {
+            "ticker": "MCD",
+            "name": "McDonald's Corporation",
+            "currency": "USD",
+            "json_file": "mcdonalds_analyse_2026.json",
+            "excel_file": "McDonalds_Analyse_Financiere_Complete_v2.xlsx",
+            "word_file": "McDonalds_analyse_2026.docx",
+            "script": "audit_mcd.py"
+        },
+        {
+            "ticker": "MSFT",
+            "name": "Microsoft Corporation",
+            "currency": "USD",
+            "json_file": "microsoft_analyse_2026.json",
+            "excel_file": "Microsoft_Analyse_Financiere_Complete_v2.xlsx",
+            "word_file": "Microsoft_analyse_2026.docx",
+            "script": "audit_msft.py"
+        },
+        {
+            "ticker": "NVDA",
+            "name": "NVIDIA Corporation",
+            "currency": "USD",
+            "json_file": "nvidia_analyse_2026.json",
+            "excel_file": "Nvidia_Analyse_Financiere_Complete_v2.xlsx",
+            "word_file": "Nvidia_analyse_2026.docx",
+            "script": "audit_nvda.py"
+        },
+        {
+            "ticker": "TSLA",
+            "name": "Tesla, Inc.",
+            "currency": "USD",
+            "json_file": "tesla_analyse_2026.json",
+            "excel_file": "Tesla_Analyse_Financiere_Complete_v2.xlsx",
+            "word_file": "Tesla_analyse_2026.docx",
+            "script": "audit_tsla.py"
+        }
+    ]
+}

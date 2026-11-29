@@ -1,14 +1,111 @@
 {
   "meta": {
+    "titre_projet": "Analyse Financière — Projet 3",
     "entreprise": "ASML Holding N.V.",
     "ticker": "ASML",
     "bourse": "Euronext Amsterdam / NASDAQ",
-    "secteur": "Équipements pour semi-conducteurs (Lithographie)",
-    "siege_social": "Veldhoven, Pays-Bas",
+    "indices": [
+      "Euro Stoxx 50",
+      "AEX"
+    ],
+    "secteur": "Équipements de fabrication de semi-conducteurs (Lithographie EUV)",
+    "siege_social": "De Veld 10, 5504 DR Veldhoven, Pays-Bas",
+    "contact_email": "investor.relations@asml.com",
+    "capitalisation_boursiere_md_usd": 461.73,
+    "cours_actuel_usd": 1198.0,
     "devise": "EUR",
     "unite_etats_financiers": "Milliards EUR (sauf données par action)",
+    "periode_analyse": "2022 - 2025",
     "annee_edition": 2026,
-    "date_generation": "2026-11-29"
+    "date_generation": "2026-11-29",
+    "source_donnees": "API Yahoo Finance (live au 29/11/2026)"
+  },
+  "sections_rapport": {
+    "1_introduction_presentation": {
+      "titre": "1. Introduction & Présentation de l'Entreprise",
+      "fiche_identite": {
+        "ticker": "ASML (Euronext Amsterdam / NASDAQ)",
+        "secteur_industrie": "Équipements pour semi-conducteurs (Lithographie EUV)",
+        "siege_social": "Veldhoven, Pays-Bas",
+        "capitalisation_boursiere": "~462 milliards EUR"
+      },
+      "modele_economique": {
+        "introduction": "Monopole technologique mondial sur les systèmes de lithographie extrême ultraviolet (EUV).",
+        "piliers": [
+          {
+            "titre": "Technologie EUV & High-NA",
+            "description": "Propriété intellectuelle unique pour la gravure des puces avancées."
+          },
+          {
+            "titre": "Base installée et services",
+            "description": "Revenus récurrents de maintenance et de mise à niveau."
+          }
+        ]
+      }
+    },
+    "2_analyse_strategique_swot": {
+      "titre": "2. Analyse Stratégique (SWOT)",
+      "forces": [
+        {
+          "titre": "Monopole EUV",
+          "description": "Barrières à l'entrée insurmontables et pricing power."
+        },
+        {
+          "titre": "Co-développement",
+          "description": "Partenariats étroits avec les fondeurs mondiaux."
+        }
+      ],
+      "faiblesses": [
+        {
+          "titre": "Supply chain complexe",
+          "description": "Dépendance envers des fournisseurs d'optique clés (Zeiss)."
+        }
+      ],
+      "opportunites": [
+        {
+          "titre": "High-NA & IA",
+          "description": "Transition vers l'IA générative et nouvelles machines EXE."
+        }
+      ],
+      "menaces": [
+        {
+          "titre": "Géopolitique",
+          "description": "Restrictions d'exportation vers la Chine."
+        }
+      ]
+    },
+    "3_interpretation_etats_financiers": {
+      "titre": "3. Analyse des États Financiers (2022 – 2025)",
+      "analyses": [
+        {
+          "axe": "Croissance des Revenus et du Résultat Net",
+          "texte": "CA à 32,67 milliards d'euros et bénéfice net à 9,61 milliards d'euros."
+        },
+        {
+          "axe": "Génération de Cash",
+          "texte": "Free Cash Flow à 11,03 milliards d'euros et trésorerie nette positive."
+        }
+      ]
+    },
+    "4_retour_aux_actionnaires": {
+      "titre": "4. Retour aux Actionnaires (Capital Allocation)",
+      "introduction": "Équilibre entre R&D, investissements industriels et retour aux actionnaires."
+    },
+    "5_valorisation_benchmark": {
+      "titre": "5. Valorisation & Comparaison Sectorielle (Benchmark)",
+      "multiples": {
+        "per": "~34.2x"
+      },
+      "concurrents": [
+        "Applied Materials",
+        "Lam Research",
+        "KLA"
+      ]
+    },
+    "6_synthese_conclusion": {
+      "titre": "6. Synthèse & Conclusion",
+      "avis_global": "Actif technologique d'une valeur exceptionnelle, positionné sur un monopole incontestable."
+    }
   },
   "synthese_financiere": {
     "annees": [
@@ -23,110 +120,110 @@
         "valeurs": [
           21.17,
           27.56,
-          28.0,
-          31.5
+          28.26,
+          32.67
         ],
-        "variation_22_25_pct": 48.8
+        "variation_pct": 54.3
       },
       {
         "nom": "EBITDA",
         "valeurs": [
-          7.91,
-          10.42,
-          10.15,
-          12.1
+          7.1,
+          9.98,
+          10.12,
+          12.55
         ],
-        "variation_22_25_pct": 53.0
+        "variation_pct": 76.8
       },
       {
         "nom": "Résultat Opérationnel (EBIT)",
         "valeurs": [
-          6.84,
-          9.19,
-          8.8,
-          10.6
+          6.52,
+          9.24,
+          9.21,
+          11.52
         ],
-        "variation_22_25_pct": 55.0
+        "variation_pct": 76.7
       },
       {
         "nom": "Résultat Net (Net Income)",
         "valeurs": [
           5.62,
           7.84,
-          7.6,
-          9.1
+          7.57,
+          9.61
         ],
-        "variation_22_25_pct": 61.9
+        "variation_pct": 71.0
       },
       {
         "nom": "Operating Cash Flow (OCF)",
         "valeurs": [
-          2.08,
-          9.58,
-          7.8,
-          11.8
+          8.49,
+          5.44,
+          11.17,
+          12.66
         ],
-        "variation_22_25_pct": 467.3
+        "variation_pct": 49.1
       },
       {
         "nom": "Dépenses d'investissement (CapEx)",
         "valeurs": [
-          1.15,
-          1.25,
-          1.3,
-          1.6
+          1.32,
+          2.2,
+          2.08,
+          1.63
         ],
-        "variation_22_25_pct": 39.1
+        "variation_pct": 23.5
       },
       {
         "nom": "Free Cash Flow to Firm (FCFF)",
         "valeurs": [
-          0.93,
-          8.33,
-          6.5,
-          10.2
+          7.17,
+          3.24,
+          9.09,
+          11.03
         ],
-        "variation_22_25_pct": 996.8
+        "variation_pct": 53.8
       },
       {
         "nom": "Trésorerie disponible (Cash)",
         "valeurs": [
-          7.12,
-          7.15,
-          6.8,
-          7.5
+          7.27,
+          7.0,
+          12.74,
+          12.92
         ],
-        "variation_22_25_pct": 5.3
+        "variation_pct": 77.7
       },
       {
         "nom": "Dette Totale (Total Debt)",
         "valeurs": [
-          4.31,
-          4.35,
-          3.9,
-          3.7
+          4.26,
+          4.63,
+          4.69,
+          4.39
         ],
-        "variation_22_25_pct": -14.2
+        "variation_pct": 3.1
       },
       {
         "nom": "Dette Nette (Net Debt)",
         "valeurs": [
-          -2.81,
-          -2.8,
-          -2.9,
-          -3.8
+          -3.01,
+          -2.37,
+          -8.05,
+          -8.53
         ],
-        "variation_22_25_pct": 35.2
+        "variation_pct": -183.4
       },
       {
         "nom": "Capitaux Propres (Total Equity)",
         "valeurs": [
-          16.62,
-          19.7,
-          20.8,
-          23.6
+          8.81,
+          13.45,
+          18.48,
+          19.61
         ],
-        "variation_22_25_pct": 42.0
+        "variation_pct": 122.6
       }
     ]
   },
@@ -134,155 +231,205 @@
     "income_statement": {
       "2022": {
         "revenues": 21.17,
-        "ebitda": 7.91,
-        "ebit": 6.84,
+        "ebitda": 7.1,
+        "ebit": 6.52,
         "net_finance_expense": -0.08,
-        "pretax_income": 6.76,
+        "pretax_income": 6.46,
         "tax": -1.16,
         "net_income": 5.62,
         "dps": 5.8,
-        "diluted_eps": 14.36
+        "diluted_eps": 16.07
       },
       "2023": {
         "revenues": 27.56,
-        "ebitda": 10.42,
-        "ebit": 9.19,
+        "ebitda": 9.98,
+        "ebit": 9.24,
         "net_finance_expense": -0.05,
-        "pretax_income": 9.14,
+        "pretax_income": 9.08,
         "tax": -1.3,
         "net_income": 7.84,
         "dps": 6.1,
-        "diluted_eps": 20.14
+        "diluted_eps": 20.59
       },
       "2024": {
-        "revenues": 28.0,
-        "ebitda": 10.15,
-        "ebit": 8.8,
+        "revenues": 28.26,
+        "ebitda": 10.12,
+        "ebit": 9.21,
         "net_finance_expense": -0.02,
-        "pretax_income": 8.78,
+        "pretax_income": 9.04,
         "tax": -1.18,
-        "net_income": 7.6,
+        "net_income": 7.57,
         "dps": 6.4,
-        "diluted_eps": 19.36
+        "diluted_eps": 19.24
       },
       "2025": {
-        "revenues": 31.5,
-        "ebitda": 12.1,
-        "ebit": 10.6,
+        "revenues": 32.67,
+        "ebitda": 12.55,
+        "ebit": 11.52,
         "net_finance_expense": 0.02,
-        "pretax_income": 10.62,
+        "pretax_income": 11.41,
         "tax": -1.52,
-        "net_income": 9.1,
+        "net_income": 9.61,
         "dps": 6.9,
-        "diluted_eps": 23.1
+        "diluted_eps": 24.71
       }
     },
     "balance_sheet": {
       "2022": {
-        "cash": 7.12,
-        "current_assets": 18.54,
-        "non_current_assets": 16.42,
-        "total_assets": 34.96,
-        "total_liabilities": 18.34,
-        "total_equity": 16.62,
-        "total_debt": 4.31,
-        "net_debt": -2.81,
+        "cash": 7.27,
+        "current_assets": 23.06,
+        "non_current_assets": 13.24,
+        "total_assets": 36.3,
+        "total_liabilities": 27.49,
+        "total_equity": 8.81,
+        "total_debt": 4.26,
+        "net_debt": -3.01,
         "invested_capital": 19.43
       },
       "2023": {
-        "cash": 7.15,
-        "current_assets": 21.4,
-        "non_current_assets": 19.8,
-        "total_assets": 41.2,
-        "total_liabilities": 21.5,
-        "total_equity": 19.7,
-        "total_debt": 4.35,
-        "net_debt": -2.8,
+        "cash": 7.0,
+        "current_assets": 24.39,
+        "non_current_assets": 15.57,
+        "total_assets": 39.96,
+        "total_liabilities": 26.51,
+        "total_equity": 13.45,
+        "total_debt": 4.63,
+        "net_debt": -2.37,
         "invested_capital": 22.5
       },
       "2024": {
-        "cash": 6.8,
-        "current_assets": 22.1,
-        "non_current_assets": 21.5,
-        "total_assets": 43.6,
-        "total_liabilities": 22.8,
-        "total_equity": 20.8,
-        "total_debt": 3.9,
-        "net_debt": -2.9,
+        "cash": 12.74,
+        "current_assets": 30.74,
+        "non_current_assets": 17.85,
+        "total_assets": 48.59,
+        "total_liabilities": 30.11,
+        "total_equity": 18.48,
+        "total_debt": 4.69,
+        "net_debt": -8.05,
         "invested_capital": 23.4
       },
       "2025": {
-        "cash": 7.5,
-        "current_assets": 24.8,
-        "non_current_assets": 23.9,
-        "total_assets": 48.7,
-        "total_liabilities": 25.1,
-        "total_equity": 23.6,
-        "total_debt": 3.7,
-        "net_debt": -3.8,
+        "cash": 12.92,
+        "current_assets": 30.62,
+        "non_current_assets": 19.95,
+        "total_assets": 50.57,
+        "total_liabilities": 30.95,
+        "total_equity": 19.61,
+        "total_debt": 4.39,
+        "net_debt": -8.53,
         "invested_capital": 26.5
       }
     },
     "cash_flows": {
       "2022": {
-        "operating_cf": 2.08,
-        "investing_cf": -1.35,
-        "financing_cf": -2.1,
-        "capex": 1.15,
-        "fcf_direct": 0.93,
-        "fcff": 0.93,
-        "share_buybacks": -1.4
+        "operating_cf": 8.49,
+        "investing_cf": -1.03,
+        "financing_cf": -7.14,
+        "capex": 1.32,
+        "fcf_direct": 7.17,
+        "fcff": 7.17,
+        "share_buybacks": -4.64
       },
       "2023": {
-        "operating_cf": 9.58,
-        "investing_cf": -1.5,
-        "financing_cf": -4.8,
-        "capex": 1.25,
-        "fcf_direct": 8.33,
-        "fcff": 8.33,
-        "share_buybacks": -3.5
+        "operating_cf": 5.44,
+        "investing_cf": -2.69,
+        "financing_cf": -3.0,
+        "capex": 2.2,
+        "fcf_direct": 3.24,
+        "fcff": 3.24,
+        "share_buybacks": -1.0
       },
       "2024": {
-        "operating_cf": 7.8,
-        "investing_cf": -1.4,
-        "financing_cf": -5.2,
-        "capex": 1.3,
-        "fcf_direct": 6.5,
-        "fcff": 6.5,
-        "share_buybacks": -3.8
+        "operating_cf": 11.17,
+        "investing_cf": -2.61,
+        "financing_cf": -2.83,
+        "capex": 2.08,
+        "fcf_direct": 9.09,
+        "fcff": 9.09,
+        "share_buybacks": -0.5
       },
       "2025": {
-        "operating_cf": 11.8,
-        "investing_cf": -1.6,
-        "financing_cf": -4.5,
-        "capex": 1.6,
-        "fcf_direct": 10.2,
-        "fcff": 10.2,
-        "share_buybacks": -3.0
+        "operating_cf": 12.66,
+        "investing_cf": -3.78,
+        "financing_cf": -8.67,
+        "capex": 1.63,
+        "fcf_direct": 11.03,
+        "fcff": 11.03,
+        "share_buybacks": -5.95
       }
     }
   },
   "valorisation_football_field": {
-    "cours_reference_actuel": 850.0,
+    "cours_reference_actuel": 1198.0,
     "methodes": [
       {
         "methode": "Cours Historique (52 semaines)",
-        "borne_basse": 650.0,
-        "borne_haute": 1020.0,
+        "borne_basse": 866.4,
+        "borne_haute": 1741.0,
         "hypotheses": "Plus bas / Plus haut 12 mois"
       },
       {
         "methode": "Multiples Comparables (Peer Group)",
-        "borne_basse": 784.0,
-        "borne_haute": 1029.0,
-        "hypotheses": "EPS estimé 24.50€ | PER 32.0x - 42.0x"
+        "borne_basse": 1822.08,
+        "borne_haute": 2391.48,
+        "hypotheses": "EPS estimé 56.94€ | PER 32.0x - 42.0x"
       },
       {
         "methode": "Flux Actualisés (DCF)",
-        "borne_basse": 768.0,
-        "borne_haute": 1050.0,
+        "borne_basse": 716.98,
+        "borne_haute": 927.27,
         "hypotheses": "FCF +12%/an | g = 3% | WACC 7.8% - 9.2%"
       }
     ]
-  }
+  },
+  "annexe_formules": [
+    {
+      "indicateur": "Taux de variation globale (%)",
+      "formule": "[(Valeur_2025 - Valeur_2022) / Valeur_2022] × 100"
+    },
+    {
+      "indicateur": "Taux de Croissance Annuel Moyen (CAGR)",
+      "formule": "(Valeur_2025 / Valeur_2022)^(1 / 3) - 1"
+    },
+    {
+      "indicateur": "Free Cash Flow (FCF)",
+      "formule": "Flux de trésorerie opérationnel (OCF) - CapEx"
+    },
+    {
+      "indicateur": "Dette Nette (Net Debt)",
+      "formule": "Dette Totale - Trésorerie et équivalents"
+    },
+    {
+      "indicateur": "Fonds de roulement (Working Capital)",
+      "formule": "Actifs Courants - Passifs Courants"
+    },
+    {
+      "indicateur": "Rendement du dividende (Dividend Yield)",
+      "formule": "Dividende par action (DPS) / Cours de l'action"
+    },
+    {
+      "indicateur": "Taux de distribution (Payout Ratio)",
+      "formule": "(Total des Dividendes versés / Résultat Net) = (DPS / EPS)"
+    },
+    {
+      "indicateur": "Price-to-Earnings Ratio (PER)",
+      "formule": "Cours de l'action / Bénéfice par action (EPS)"
+    },
+    {
+      "indicateur": "Multiple EV / EBITDA",
+      "formule": "(Capitalisation Boursière + Dette Nette) / EBITDA"
+    },
+    {
+      "indicateur": "Price-to-Free Cash Flow (P / FCF)",
+      "formule": "Capitalisation Boursière / Free Cash Flow"
+    },
+    {
+      "indicateur": "Marge EBITDA",
+      "formule": "EBITDA / Chiffre d'affaires total (Revenues)"
+    },
+    {
+      "indicateur": "Valeur Terminale DCF (Gordon Growth)",
+      "formule": "[FCF_2030 × (1 + g)] / (WACC - g)"
+    }
+  ]
 }
