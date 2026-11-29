@@ -196,12 +196,13 @@
             const toggleBtn = document.getElementById("toggle-details-btn");
             const notAvailableMsg = document.getElementById("report-not-available");
 
+            // Pour autoriser toutes les entreprises qui ont un rapport complet (ou force à true si tu as les JSON)
             if (currentSelectedCompany.hasFullReport) {
                 if (toggleBtn) toggleBtn.style.display = "inline-block";
                 if (notAvailableMsg) notAvailableMsg.style.display = "none";
                 toggleBtn.onclick = () => {
-                    // Ouvre le rapport en passant le ticker en paramètre URL
-                    window.location.href = `financial-analysis-audit-report-mcd.html?ticker=${currentSelectedCompany.ticker}`;
+                    // Redirige vers la page générique "audit-report.html" avec le bon ticker
+                    window.location.href = `audit-report.html?ticker=${currentSelectedCompany.ticker}`;
                 };
             } else {
                 if (toggleBtn) toggleBtn.style.display = "none";
