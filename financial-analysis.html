@@ -69,7 +69,7 @@
             <div class="ticker-move" id="ticker-content"></div>
         </div>
 
-       <!-- Tableau des entreprises -->
+        <!-- Tableau des entreprises -->
         <div class="section-label">&gt; ANALYZED ENTITIES (LOADED FROM EXTERNAL JS) :</div>
         
         <!-- Barre de recherche -->
@@ -101,7 +101,6 @@
             <div id="detail-metrics" style="margin-bottom: 15px; color: #ffffff;"></div>
             <div id="detail-summary"></div>
             
-            <!-- Open Full Audit Report Button / Message -->
             <div id="report-action-container" style="margin-top: 15px;">
                 <button class="action-btn" id="toggle-details-btn" style="display: none;">[>] OPEN FULL AUDIT REPORT (VIEW & PDF)</button>
                 <div id="report-not-available" style="display: none; color: #ff3333; font-weight: bold;">[!] FULL AUDIT REPORT NOT AVAILABLE FOR NOW</div>
@@ -122,7 +121,6 @@
     <script src="financial-analysis-data.js"></script>
 
     <script>
-        // Récupération automatique de la date depuis quant_data.json
         document.addEventListener("DOMContentLoaded", function() {
             const updateDateElement = document.getElementById("update-date");
             if (!updateDateElement) return;
@@ -159,13 +157,11 @@
                 const arrow = comp.isPositive ? "▲" : "▼";
                 const colorCode = comp.isPositive ? "#00ff41" : "#ff3333";
 
-                // Remplissage du bandeau avec la couleur dynamique
                 const tickerSpan = document.createElement("span");
                 tickerSpan.className = "ticker-item";
                 tickerSpan.innerHTML = `<span style="color: ${colorCode};">${comp.ticker} ${arrow} ${comp.change}</span>`;
                 tickerContainer.appendChild(tickerSpan);
 
-                // Remplissage du tableau
                 const row = document.createElement("tr");
                 row.className = "company-row";
                 row.onclick = () => showDetails(index);
@@ -179,7 +175,6 @@
                 tableBody.appendChild(row);
             });
 
-            // Fix close button listener explicitly
             document.getElementById("close-btn-trigger").onclick = closeDetails;
         }
 
@@ -198,7 +193,6 @@
             document.getElementById("detail-summary").innerHTML = 
                 `&gt; <strong>ANALYSIS REPORT :</strong><br><br>${currentSelectedCompany.summary}`;
 
-            // Gestion de l'affichage du bouton ou du message rouge
             const toggleBtn = document.getElementById("toggle-details-btn");
             const notAvailableMsg = document.getElementById("report-not-available");
 
@@ -206,6 +200,7 @@
                 if (toggleBtn) toggleBtn.style.display = "inline-block";
                 if (notAvailableMsg) notAvailableMsg.style.display = "none";
                 toggleBtn.onclick = () => {
+                    // Ouvre le rapport en passant le ticker en paramètre URL
                     window.location.href = `financial-analysis-audit-report-mcd.html?ticker=${currentSelectedCompany.ticker}`;
                 };
             } else {

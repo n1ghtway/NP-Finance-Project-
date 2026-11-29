@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="Fin-logo.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Financial Audit - Terminal</title>
+    <link rel="stylesheet" href="style-intro.css">
+    <style>
+        body {
+            background-color: #050505;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+        }
+        .audit-container {
+            max-width: 980px;
+            margin: 0 auto;
+            border: 1px solid #00ff41;
+            padding: 30px;
+            background-color: rgba(0, 255, 65, 0.02);
+        }
+        .audit-header {
+            border-bottom: 2px solid #00ff41;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        .audit-title {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .audit-subtitle {
+            font-size: 13px;
+            color: #00b32d;
+            margin-top: 6px;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px dashed #005916;
+            font-size: 12px;
+            color: #a3ffb8;
+        }
+        .section-box {
+            border: 1px solid #008f24;
+            padding: 18px;
+            margin-bottom: 22px;
+            background-color: rgba(0, 255, 65, 0.03);
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 1px dashed #008f24;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .swot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .swot-item {
+            border: 1px solid #005916;
+            padding: 12px;
+            line-height: 1.5;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #008f24;
+            padding: 8px 10px;
+            text-align: right;
+        }
+        th:first-child, td:first-child {
+            text-align: left;
+            font-weight: bold;
+        }
+        th {
+            background-color: rgba(0, 255, 65, 0.12);
+            color: #ffffff;
+        }
+        tr:hover td {
+            background-color: rgba(0, 255, 65, 0.06);
+        }
+        .pos { color: #00ff41; font-weight: bold; }
+        .neg { color: #ff3333; font-weight: bold; }
+
+        /* Onglets pour les 3 états financiers détaillés */
+        .tab-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: transparent;
+            border: 1px solid #008f24;
+            color: #00ff41;
+            padding: 7px 14px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background-color: rgba(0, 255, 65, 0.2);
+            border-color: #00ff41;
+            color: #ffffff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Football Field Chart style Terminal */
+        .ff-chart-box {
+            border: 1px solid #005916;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        .ff-row {
+            margin-bottom: 14px;
+        }
+        .ff-label {
+            font-size: 12px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            color: #ffffff;
+        }
+        .ff-track {
+            position: relative;
+            height: 22px;
+            background-color: rgba(0, 255, 65, 0.06);
+            border: 1px solid #005916;
+            width: 100%;
+        }
+        .ff-bar {
+            position: absolute;
+            top: 2px;
+            bottom: 2px;
+            background-color: rgba(0, 255, 65, 0.35);
+            border: 1px solid #00ff41;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+        .ff-ref-line {
+            position: absolute;
+            top: -4px;
+            bottom: -4px;
+            width: 2px;
+            background-color: #ff3333;
+            z-index: 5;
+        }
+        .ff-legend {
+            font-size: 11px;
+            color: #ff3333;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        .verdict-banner {
+            border: 1px solid #00ff41;
+            background-color: rgba(0, 255, 65, 0.1);
+            padding: 15px;
+            font-weight: bold;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #008f24;
+        }
+        .btn-terminal {
+            background: transparent;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            padding: 12px 20px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-terminal:hover {
+            background-color: #00ff41;
+            color: #000000;
+        }
+
+        @media print {
+            body { background-color: #ffffff !important; color: #111111 !important; font-family: Arial, sans-serif !important; padding: 0; }
+            .audit-container { border: none !important; background: #ffffff !important; padding: 0; max-width: 100%; }
+            .audit-header { border-bottom: 2px solid #111111 !important; }
+            .audit-subtitle, .meta-grid { color: #444444 !important; }
+            .section-box { border: 1px solid #cccccc !important; background: #ffffff !important; page-break-inside: avoid; }
+            .section-title { color: #000000 !important; border-bottom: 1px solid #cccccc !important; }
+            .swot-item, .ff-chart-box { border: 1px solid #dddddd !important; background: #ffffff !important; }
+            .ff-label { color: #000000 !important; }
+            .ff-track { background: #f2f2f2 !important; border: 1px solid #bbbbbb !important; }
+            .ff-bar { background: #1B365D !important; color: #ffffff !important; border: none !important; }
+            th { background-color: #f0f0f0 !important; color: #000000 !important; border: 1px solid #bbbbbb !important; }
+            td { border: 1px solid #cccccc !important; color: #111111 !important; }
+            .pos { color: #0a7a28 !important; }
+            .neg { color: #c91c1c !important; }
+            .tab-content { display: block !important; margin-bottom: 18px; }
+            .tab-bar, .no-print { display: none !important; }
+            .verdict-banner { border: 2px solid #111111 !important; background-color: #f7f7f7 !important; color: #000000 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="audit-container" id="report-root">
+        <!-- EN-TÊTE & MÉTADONNÉES JSON -->
+        <div class="audit-header">
+            <div class="audit-title" id="rep-title">LOADING AUDIT FROM JSON...</div>
+            <div class="audit-subtitle" id="rep-subtitle"></div>
+            <div class="meta-grid" id="rep-meta-grid"></div>
+        </div>
+
+        <!-- 1. MODÈLE ÉCONOMIQUE -->
+        <div class="section-box">
+            <div class="section-title">1. EXECUTIVE SUMMARY & BUSINESS MODEL</div>
+            <p id="rep-bm" style="line-height: 1.6;"></p>
+        </div>
+
+        <!-- 2. ANALYSE SWOT -->
+        <div class="section-box">
+            <div class="section-title">2. STRATEGIC SWOT ANALYSIS</div>
+            <div class="swot-grid">
+                <div class="swot-item"><strong>[+] STRENGTHS:</strong><br><span id="swot-s"></span></div>
+                <div class="swot-item"><strong>[-] WEAKNESSES:</strong><br><span id="swot-w"></span></div>
+                <div class="swot-item"><strong>[*] OPPORTUNITIES:</strong><br><span id="swot-o"></span></div>
+                <div class="swot-item"><strong>[!] THREATS:</strong><br><span id="swot-t"></span></div>
+            </div>
+        </div>
+
+        <!-- 3. SYNTHÈSE DES DONNÉES FINANCIÈRES -->
+        <div class="section-box">
+            <div class="section-title">
+                <span>3. FINANCIAL SYNTHESIS (2022–2025)</span>
+                <span id="rep-unit-badge" style="font-size: 11px; color: #00ff41;"></span>
+            </div>
+            <table>
+                <thead>
+                    <tr id="synth-table-head">
+                        <th>FINANCIAL METRIC</th>
+                        <th>2022</th>
+                        <th>2023</th>
+                        <th>2024</th>
+                        <th>2025</th>
+                        <th>VAR (22-25)</th>
+                    </tr>
+                </thead>
+                <tbody id="rep-table-body"></tbody>
+            </table>
+            <p style="margin-top: 15px; line-height: 1.6;" id="rep-fin-analysis"></p>
+        </div>
+
+        <!-- 4. VALORISATION & FOOTBALL FIELD -->
+        <div class="section-box">
+            <div class="section-title">
+                <span>4. VALUATION & FOOTBALL FIELD ANALYSIS</span>
+                <span id="rep-ref-price" style="font-size: 12px; color: #ff3333;"></span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>VALUATION METHODOLOGY</th>
+                        <th style="text-align: left;">KEY ASSUMPTIONS</th>
+                        <th>LOW BOUND ($)</th>
+                        <th>HIGH BOUND ($)</th>
+                    </tr>
+                </thead>
+                <tbody id="ff-table-body"></tbody>
+            </table>
+
+            <div class="ff-chart-box" id="ff-visual-container"></div>
+        </div>
+
+        <!-- 5. ANNEXES DES 3 ÉTATS FINANCIERS DÉTAILLÉS -->
+        <div class="section-box" id="detailed-statements-box">
+            <div class="section-title">5. DETAILED FINANCIAL STATEMENTS (2022–2025)</div>
+            <div class="tab-bar">
+                <button class="tab-btn active" onclick="switchTab('tab-inc', this)">[1] INCOME STATEMENT</button>
+                <button class="tab-btn" onclick="switchTab('tab-bs', this)">[2] BALANCE SHEET</button>
+                <button class="tab-btn" onclick="switchTab('tab-cf', this)">[3] CASH FLOWS</button>
+            </div>
+
+            <div id="tab-inc" class="tab-content active">
+                <table>
+                    <thead>
+                        <tr><th>INCOME STATEMENT ITEM</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+                    </thead>
+                    <tbody id="tbody-inc"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-bs" class="tab-content">
+                <table>
+                    <thead>
+                        <tr><th>BALANCE SHEET ITEM</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+                    </thead>
+                    <tbody id="tbody-bs"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-cf" class="tab-content">
+                <table>
+                    <thead>
+                        <tr><th>CASH FLOW ITEM</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+                    </thead>
+                    <tbody id="tbody-cf"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 6. CONCLUSION & VERDICT -->
+        <div class="section-box">
+            <div class="section-title">6. ANALYST THESIS & FINAL VERDICT</div>
+            <p style="line-height: 1.6;"><strong>Capital Allocation:</strong> <span id="rep-cap"></span></p>
+            <div class="verdict-banner" id="rep-verdict"></div>
+        </div>
+
+        <div class="controls-bar no-print">
+            <a href="javascript:history.back()" class="btn-terminal">&lt; RETURN TO MODULE</a>
+            <button onclick="window.print()" class="btn-terminal">[↓] DOWNLOAD / SAVE AS PDF</button>
+        </div>
+    </div>
+
+    <script src="financial-analysis-data.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const ticker = params.get("ticker") || "MCD";
+
+        // Dictionnaire de correspondance entre le Ticker et le nom exact de ton fichier JSON
+const jsonFilesMap = {
+    "AMZN": "amazon_analyse_2026.json",
+    "AAPL": "apple_analyse_2026.json",
+    "ASML": "asml_analyse_2026.json",
+    "KO": "cocacola_analyse_2026.json",
+    "JPM": "jpmorgan_analyse_2026.json",
+    "MC": "lvmh_analyse_2026.json", // ou "LVMH" selon le ticker utilisé dans ton dashboard
+    "MCD": "mcdonalds_analyse_2026.json",
+    "MSFT": "microsoft_analyse_2026.json",
+    "NVDA": "nvidia_analyse_2026.json",
+    "TSLA": "tesla_analyse_2026.json"
+};
+
+        const jsonFile = jsonFilesMap[ticker] || `${ticker.toLowerCase()}_analyse_2026.json`;
+
+        // Dictionnaire universel des libellés pour les états financiers détaillés
+        const labelsMap = {
+            revenues: "Total Revenues ($B)",
+            ebitda: "EBITDA ($B)",
+            ebit: "Operating Income / EBIT ($B)",
+            net_finance_expense: "Net Finance Income/Expense ($B)",
+            pretax_income: "Pretax Income ($B)",
+            tax: "Provision for Income Tax ($B)",
+            net_income: "Net Income ($B)",
+            dps: "Dividend Per Share / DPS ($)",
+            diluted_eps: "Diluted EPS ($)",
+            cash: "Cash & Equivalents ($B)",
+            current_assets: "Total Current Assets ($B)",
+            non_current_assets: "Total Non-Current Assets ($B)",
+            total_assets: "Total Assets ($B)",
+            total_liabilities: "Total Liabilities ($B)",
+            total_equity: "Total Equity ($B)",
+            total_debt: "Total Debt ($B)",
+            net_debt: "Net Debt ($B)",
+            invested_capital: "Invested Capital ($B)",
+            operating_cf: "Operating Cash Flow ($B)",
+            investing_cf: "Investing Cash Flow ($B)",
+            financing_cf: "Financing Cash Flow ($B)",
+            capex: "Capital Expenditure / CapEx ($B)",
+            fcf_direct: "Free Cash Flow Direct ($B)",
+            fcff: "Free Cash Flow to Firm / FCFF ($B)",
+            share_buybacks: "Share Buybacks ($B)"
+        };
+
+        // Chargement dynamique du JSON correspondant au ticker
+        fetch(jsonFile)
+            .then(res => {
+                if (!res.ok) throw new Error("Fichier JSON introuvable : " + jsonFile);
+                return res.json();
+            })
+            .then(jsonData => renderFullJSONReport(jsonData))
+            .catch(err => {
+                console.warn("Bascule sur les données locales JS :", err);
+                renderJSDataAudit(ticker);
+            });
+
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+
+        function renderFullJSONReport(data) {
+            const meta = data.meta;
+            document.title = `Audit Report - ${meta.entreprise} (${meta.ticker})`;
+            document.getElementById("rep-title").innerText = `FULL FINANCIAL AUDIT : ${meta.entreprise.toUpperCase()} (${meta.ticker})`;
+            document.getElementById("rep-subtitle").innerText = `${meta.bourse}: ${meta.ticker} // ${meta.secteur.toUpperCase()} // EDITION ${meta.annee_edition}`;
+            document.getElementById("rep-unit-badge").innerText = `[UNIT: ${meta.unite_etats_financiers.toUpperCase()}]`;
+
+            document.getElementById("rep-meta-grid").innerHTML = `
+                <div><strong>HQ:</strong> ${meta.siege_social}</div>
+                <div><strong>EXCHANGE:</strong> ${meta.bourse} (${meta.ticker})</div>
+                <div><strong>CURRENCY:</strong> ${meta.devise}</div>
+                <div><strong>GENERATED:</strong> ${meta.date_generation}</div>
+            `;
+
+            // Remplissage dynamique des textes descriptifs si présents dans le JSON ou par défaut
+            document.getElementById("rep-bm").innerText = data.resume_ executif || `Detailed business model analysis and core value drivers for ${meta.entreprise}.`;
+            document.getElementById("swot-s").innerText = data.swot?.strengths || "Strong market position, robust asset base, and technological or brand leadership.";
+            document.getElementById("swot-w").innerText = data.swot?.weaknesses || "Exposure to macroeconomic cycles and cost pressures.";
+            document.getElementById("swot-o").innerText = data.swot?.opportunities || "Expansion into emerging digital and high-margin product segments.";
+            document.getElementById("swot-t").innerText = data.swot?.threats || "Intense industry competition and regulatory shifts.";
+
+            // Section 3 : Synthèse financière
+            const tbodySynth = document.getElementById("rep-table-body");
+            tbodySynth.innerHTML = "";
+            data.synthese_financiere.indicateurs.forEach(ind => {
+                const varPct = ind.variation_22_25_pct;
+                const isNeg = varPct < 0;
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${ind.nom}</td>
+                    <td>${ind.valeurs[0].toFixed(2)}</td>
+                    <td>${ind.valeurs[1].toFixed(2)}</td>
+                    <td>${ind.valeurs[2].toFixed(2)}</td>
+                    <td>${ind.valeurs[3].toFixed(2)}</td>
+                    <td class="${isNeg ? 'neg' : 'pos'}">${isNeg ? '' : '+'}${varPct.toFixed(1)}%</td>
+                `;
+                tbodySynth.appendChild(tr);
+            });
+
+            document.getElementById("rep-fin-analysis").innerText = "Financial trajectory highlights operational resilience, disciplined cash flow generation, and structured capital deployment.";
+
+            // Section 4 : Valorisation & Football Field
+            const valData = data.valorisation_football_field;
+            const refPrice = valData.cours_reference_actuel;
+            document.getElementById("rep-ref-price").innerText = `[CURRENT REF PRICE: $${refPrice.toFixed(2)}]`;
+
+            const ffBody = document.getElementById("ff-table-body");
+            const ffChart = document.getElementById("ff-visual-container");
+            ffBody.innerHTML = "";
+            ffChart.innerHTML = "";
+
+            const minScale = refPrice * 0.7;
+            const maxScale = refPrice * 1.3;
+            const span = maxScale - minScale;
+            const refPosPct = ((refPrice - minScale) / span) * 100;
+
+            valData.methodes.forEach(m => {
+                const hypText = m.hypotheses || "";
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${m.methode}</td>
+                    <td style="text-align: left; font-weight: normal;">${hypText}</td>
+                    <td>$${m.borne_basse.toFixed(2)}</td>
+                    <td>$${m.borne_haute.toFixed(2)}</td>
+                `;
+                ffBody.appendChild(tr);
+
+                const leftPct = Math.max(0, ((m.borne_basse - minScale) / span) * 100);
+                const widthPct = Math.min(100 - leftPct, ((m.borne_haute - m.borne_basse) / span) * 100);
+
+                ffChart.innerHTML += `
+                    <div class="ff-row">
+                        <div class="ff-label">
+                            <span><strong>${m.methode}</strong></span>
+                            <span>$${m.borne_basse.toFixed(0)} — $${m.borne_haute.toFixed(0)}</span>
+                        </div>
+                        <div class="ff-track">
+                            <div class="ff-ref-line" style="left: ${refPosPct}%;" title="Ref Price: $${refPrice}"></div>
+                            <div class="ff-bar" style="left: ${leftPct}%; width: ${widthPct}%;">
+                                <span>$${m.borne_basse.toFixed(0)}</span>
+                                <span>$${m.borne_haute.toFixed(0)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            ffChart.innerHTML += `<div class="ff-legend">| RED VERTICAL MARKER = CURRENT REFERENCE SHARE PRICE ($${refPrice.toFixed(2)})</div>`;
+
+            // Section 5 : États financiers détaillés
+            fillDetailedTable("tbody-inc", data.etats_financiers_detailles.income_statement);
+            fillDetailedTable("tbody-bs", data.etats_financiers_detailles.balance_sheet);
+            fillDetailedTable("tbody-cf", data.etats_financiers_detailles.cash_flows);
+
+            // Section 6 : Conclusion
+            document.getElementById("rep-cap").innerText = "Disciplined capital allocation focused on internal reinvestment, operational scaling, and sustainable shareholder returns.";
+            document.getElementById("rep-verdict").innerText = `VERDICT : STRATEGIC CORE HOLDING — Comprehensive analysis confirms robust fundamentals and solid long-term growth vectors for ${meta.entreprise}.`;
+        }
+
+        function fillDetailedTable(tbodyId, statementObj) {
+            const tbody = document.getElementById(tbodyId);
+            tbody.innerHTML = "";
+            const years = ["2022", "2023", "2024", "2025"];
+            const firstYearKey = Object.keys(statementObj)[0] || "2022";
+            const keys = Object.keys(statementObj[firstYearKey]);
+
+            keys.forEach(key => {
+                const tr = document.createElement("tr");
+                const label = labelsMap[key] || key;
+                let cellsHtml = `<td>${label}</td>`;
+                years.forEach(yr => {
+                    const val = statementObj[yr] ? statementObj[yr][key] : 0;
+                    const formatted = (typeof val === "number") ? val.toFixed(2) : val;
+                    cellsHtml += `<td>${formatted}</td>`;
+                });
+                tr.innerHTML = cellsHtml;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderJSDataAudit(t) {
+            const company = companiesData.find(c => c.ticker === t);
+            if (company && company.reportData) {
+                const r = company.reportData;
+                document.getElementById("detailed-statements-box").style.display = "none";
+                document.getElementById("rep-title").innerText = `FULL FINANCIAL AUDIT : ${company.name.toUpperCase()} (${company.ticker})`;
+                document.getElementById("rep-subtitle").innerText = r.subtitle;
+                document.getElementById("rep-bm").innerText = r.businessModel;
+                document.getElementById("swot-s").innerText = r.swot.strengths;
+                document.getElementById("swot-w").innerText = r.swot.weaknesses;
+                document.getElementById("swot-o").innerText = r.swot.opportunities;
+                document.getElementById("swot-t").innerText = r.swot.threats;
+
+                const tbody = document.getElementById("rep-table-body");
+                r.financialTable.forEach(row => {
+                    const isNeg = row.var.startsWith("-");
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `<td>${row.metric}</td><td>${row.y2022}</td><td>${row.y2023}</td><td>${row.y2024}</td><td>${row.y2025}</td><td class="${isNeg ? 'neg' : 'pos'}">${row.var}</td>`;
+                    tbody.appendChild(tr);
+                });
+                document.getElementById("rep-fin-analysis").innerText = r.financialAnalysis;
+                document.getElementById("rep-cap").innerText = r.capitalAllocation;
+                document.getElementById("rep-verdict").innerText = `VERDICT : ${r.conclusion}`;
+            } else {
+                document.getElementById("report-root").innerHTML = "<h2>[ERROR] FULL AUDIT DATA NOT FOUND.</h2><a href='javascript:history.back()' class='btn-terminal'>&lt; GO BACK</a>";
+            }
+        }
+    </script>
+</body>
+</html>

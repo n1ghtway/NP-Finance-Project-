@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "entreprise": "JPMorgan Chase & Co.",
+    "ticker": "JPM",
+    "bourse": "NYSE",
+    "secteur": "Services Financiers / Banque",
+    "siege_social": "New York, New York, États-Unis",
+    "devise": "USD",
+    "unite_etats_financiers": "Milliards USD (sauf données par action)",
+    "annee_edition": 2026,
+    "date_generation": "2026-11-29"
+  },
+  "synthese_financiere": {
+    "annees": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "indicateurs": [
+      {
+        "nom": "Chiffre d'affaires total (Net Revenue)",
+        "valeurs": [
+          128.5,
+          158.0,
+          169.7,
+          178.0
+        ],
+        "variation_22_25_pct": 38.5
+      },
+      {
+        "nom": "Revenu Net d'Intérêts (NII)",
+        "valeurs": [
+          66.6,
+          89.3,
+          93.5,
+          96.0
+        ],
+        "variation_22_25_pct": 44.1
+      },
+      {
+        "nom": "Résultat Net (Net Income)",
+        "valeurs": [
+          37.68,
+          49.55,
+          58.47,
+          61.5
+        ],
+        "variation_22_25_pct": 63.2
+      },
+      {
+        "nom": "Total Actifs (Total Assets)",
+        "valeurs": [
+          3209.5,
+          3875.39,
+          3900.0,
+          4050.0
+        ],
+        "variation_22_25_pct": 26.2
+      },
+      {
+        "nom": "Total Dépôts (Total Deposits)",
+        "valeurs": [
+          2340.0,
+          2400.0,
+          2500.0,
+          2600.0
+        ],
+        "variation_22_25_pct": 11.1
+      },
+      {
+        "nom": "Capitaux Propres (Total Equity)",
+        "valeurs": [
+          294.5,
+          330.39,
+          340.0,
+          360.0
+        ],
+        "variation_22_25_pct": 22.2
+      }
+    ]
+  },
+  "etats_financiers_detailles": {
+    "income_statement": {
+      "2022": {
+        "nii": 66.6,
+        "non_interest_revenue": 61.9,
+        "net_revenue": 128.5,
+        "pcl": -6.3,
+        "non_interest_expense": -77.7,
+        "pretax_income": 44.5,
+        "net_income": 37.68,
+        "dps": 4.0,
+        "diluted_eps": 12.09
+      },
+      "2023": {
+        "nii": 89.3,
+        "non_interest_revenue": 68.7,
+        "net_revenue": 158.0,
+        "pcl": -9.3,
+        "non_interest_expense": -86.4,
+        "pretax_income": 62.3,
+        "net_income": 49.55,
+        "dps": 4.2,
+        "diluted_eps": 16.23
+      },
+      "2024": {
+        "nii": 93.5,
+        "non_interest_revenue": 76.2,
+        "net_revenue": 169.7,
+        "pcl": -8.2,
+        "non_interest_expense": -91.5,
+        "pretax_income": 70.0,
+        "net_income": 58.47,
+        "dps": 4.6,
+        "diluted_eps": 19.95
+      },
+      "2025": {
+        "nii": 96.0,
+        "non_interest_revenue": 82.0,
+        "net_revenue": 178.0,
+        "pcl": -8.5,
+        "non_interest_expense": -95.0,
+        "pretax_income": 74.5,
+        "net_income": 61.5,
+        "dps": 5.0,
+        "diluted_eps": 21.2
+      }
+    },
+    "balance_sheet": {
+      "2022": {
+        "cash_and_deposits": 620.0,
+        "investments": 560.0,
+        "loans": 1310.0,
+        "total_assets": 3209.5,
+        "total_deposits": 2340.0,
+        "long_term_debt": 258.0,
+        "total_liabilities": 2915.0,
+        "total_equity": 294.5
+      },
+      "2023": {
+        "cash_and_deposits": 540.0,
+        "investments": 610.0,
+        "loans": 1320.0,
+        "total_assets": 3875.39,
+        "total_deposits": 2400.0,
+        "long_term_debt": 310.0,
+        "total_liabilities": 3545.0,
+        "total_equity": 330.39
+      },
+      "2024": {
+        "cash_and_deposits": 510.0,
+        "investments": 630.0,
+        "loans": 1360.0,
+        "total_assets": 3900.0,
+        "total_deposits": 2500.0,
+        "long_term_debt": 330.0,
+        "total_liabilities": 3560.0,
+        "total_equity": 340.0
+      },
+      "2025": {
+        "cash_and_deposits": 530.0,
+        "investments": 650.0,
+        "loans": 1420.0,
+        "total_assets": 4050.0,
+        "total_deposits": 2600.0,
+        "long_term_debt": 350.0,
+        "total_liabilities": 3690.0,
+        "total_equity": 360.0
+      }
+    },
+    "cash_flows": {
+      "2022": {
+        "operating_cf": 45.2,
+        "investing_cf": -32.1,
+        "financing_cf": -12.5,
+        "capex": 4.5,
+        "fcf_proxy": 40.7,
+        "share_buybacks": -6.5
+      },
+      "2023": {
+        "operating_cf": 58.4,
+        "investing_cf": -45.0,
+        "financing_cf": -15.2,
+        "capex": 5.2,
+        "fcf_proxy": 53.2,
+        "share_buybacks": -10.0
+      },
+      "2024": {
+        "operating_cf": 62.1,
+        "investing_cf": -28.5,
+        "financing_cf": -20.0,
+        "capex": 5.8,
+        "fcf_proxy": 56.3,
+        "share_buybacks": -12.0
+      },
+      "2025": {
+        "operating_cf": 68.0,
+        "investing_cf": -30.0,
+        "financing_cf": -22.0,
+        "capex": 6.5,
+        "fcf_proxy": 61.5,
+        "share_buybacks": -15.0
+      }
+    }
+  },
+  "valorisation_football_field": {
+    "cours_reference_actuel": 210.0,
+    "methodes": [
+      {
+        "methode": "Cours Historique (52 semaines)",
+        "borne_basse": 170.0,
+        "borne_haute": 245.0,
+        "hypotheses": "Plus bas / Plus haut 12 mois"
+      },
+      {
+        "methode": "Multiples Comparables (Peer Group)",
+        "borne_basse": 181.5,
+        "borne_haute": 239.25,
+        "hypotheses": "EPS estimé 16.50$ | PER 11.0x - 14.5x"
+      },
+      {
+        "methode": "Modèle de Flux / Dividendes",
+        "borne_basse": 172.0,
+        "borne_haute": 248.5,
+        "hypotheses": "Flux +6%/an | g = 2.5% | WACC 8.8% - 10.2%"
+      }
+    ]
+  }
+}

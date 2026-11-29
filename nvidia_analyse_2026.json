@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "entreprise": "NVIDIA Corporation",
+    "ticker": "NVDA",
+    "bourse": "NASDAQ",
+    "secteur": "Semi-conducteurs & Infrastructures IA",
+    "siege_social": "Santa Clara, Californie, États-Unis",
+    "devise": "USD",
+    "unite_etats_financiers": "Milliards USD (sauf données par action)",
+    "annee_edition": 2026,
+    "date_generation": "2026-11-29"
+  },
+  "synthese_financiere": {
+    "annees": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "indicateurs": [
+      {
+        "nom": "Chiffre d'affaires (Revenues)",
+        "valeurs": [
+          26.91,
+          26.97,
+          60.92,
+          130.5
+        ],
+        "variation_22_25_pct": 384.9
+      },
+      {
+        "nom": "EBITDA",
+        "valeurs": [
+          11.35,
+          5.99,
+          34.48,
+          84.2
+        ],
+        "variation_22_25_pct": 641.9
+      },
+      {
+        "nom": "Résultat Opérationnel (EBIT)",
+        "valeurs": [
+          10.04,
+          4.22,
+          32.97,
+          81.45
+        ],
+        "variation_22_25_pct": 711.3
+      },
+      {
+        "nom": "Résultat Net (Net Income)",
+        "valeurs": [
+          9.75,
+          4.37,
+          29.76,
+          72.88
+        ],
+        "variation_22_25_pct": 647.5
+      },
+      {
+        "nom": "Operating Cash Flow (OCF)",
+        "valeurs": [
+          9.11,
+          5.64,
+          28.09,
+          64.09
+        ],
+        "variation_22_25_pct": 603.5
+      },
+      {
+        "nom": "Dépenses d'investissement (CapEx)",
+        "valeurs": [
+          0.98,
+          1.83,
+          1.07,
+          3.24
+        ],
+        "variation_22_25_pct": 230.6
+      },
+      {
+        "nom": "Free Cash Flow to Firm (FCFF)",
+        "valeurs": [
+          8.13,
+          3.81,
+          27.02,
+          64.5
+        ],
+        "variation_22_25_pct": 693.4
+      },
+      {
+        "nom": "Trésorerie disponible (Cash)",
+        "valeurs": [
+          21.21,
+          13.3,
+          25.98,
+          43.2
+        ],
+        "variation_22_25_pct": 103.7
+      },
+      {
+        "nom": "Dette Totale (Total Debt)",
+        "valeurs": [
+          11.83,
+          12.03,
+          11.06,
+          9.0
+        ],
+        "variation_22_25_pct": -23.9
+      },
+      {
+        "nom": "Dette Nette (Net Debt)",
+        "valeurs": [
+          -9.38,
+          -1.27,
+          -14.92,
+          -34.2
+        ],
+        "variation_22_25_pct": 264.6
+      },
+      {
+        "nom": "Capitaux Propres (Total Equity)",
+        "valeurs": [
+          26.61,
+          22.1,
+          42.98,
+          79.33
+        ],
+        "variation_22_25_pct": 198.1
+      }
+    ]
+  },
+  "etats_financiers_detailles": {
+    "income_statement": {
+      "2022": {
+        "revenues": 26.91,
+        "ebitda": 11.35,
+        "ebit": 10.04,
+        "net_finance_expense": -0.1,
+        "pretax_income": 9.94,
+        "tax": -0.19,
+        "net_income": 9.75,
+        "dps": 0.016,
+        "diluted_eps": 0.38
+      },
+      "2023": {
+        "revenues": 26.97,
+        "ebitda": 5.99,
+        "ebit": 4.22,
+        "net_finance_expense": 0.01,
+        "pretax_income": 4.23,
+        "tax": 0.14,
+        "net_income": 4.37,
+        "dps": 0.016,
+        "diluted_eps": 0.17
+      },
+      "2024": {
+        "revenues": 60.92,
+        "ebitda": 34.48,
+        "ebit": 32.97,
+        "net_finance_expense": 0.85,
+        "pretax_income": 33.82,
+        "tax": -4.06,
+        "net_income": 29.76,
+        "dps": 0.016,
+        "diluted_eps": 1.19
+      },
+      "2025": {
+        "revenues": 130.5,
+        "ebitda": 84.2,
+        "ebit": 81.45,
+        "net_finance_expense": 1.55,
+        "pretax_income": 83.0,
+        "tax": -10.12,
+        "net_income": 72.88,
+        "dps": 0.034,
+        "diluted_eps": 2.94
+      }
+    },
+    "balance_sheet": {
+      "2022": {
+        "cash": 21.21,
+        "current_assets": 28.83,
+        "non_current_assets": 15.36,
+        "total_assets": 44.19,
+        "total_liabilities": 17.58,
+        "total_equity": 26.61,
+        "total_debt": 11.83,
+        "net_debt": -9.38,
+        "invested_capital": 17.23
+      },
+      "2023": {
+        "cash": 13.3,
+        "current_assets": 23.07,
+        "non_current_assets": 18.11,
+        "total_assets": 41.18,
+        "total_liabilities": 19.08,
+        "total_equity": 22.1,
+        "total_debt": 12.03,
+        "net_debt": -1.27,
+        "invested_capital": 20.83
+      },
+      "2024": {
+        "cash": 25.98,
+        "current_assets": 44.35,
+        "non_current_assets": 21.38,
+        "total_assets": 65.73,
+        "total_liabilities": 22.75,
+        "total_equity": 42.98,
+        "total_debt": 11.06,
+        "net_debt": -14.92,
+        "invested_capital": 28.06
+      },
+      "2025": {
+        "cash": 43.2,
+        "current_assets": 80.13,
+        "non_current_assets": 31.47,
+        "total_assets": 111.6,
+        "total_liabilities": 32.27,
+        "total_equity": 79.33,
+        "total_debt": 9.0,
+        "net_debt": -34.2,
+        "invested_capital": 45.13
+      }
+    },
+    "cash_flows": {
+      "2022": {
+        "operating_cf": 9.11,
+        "investing_cf": -9.83,
+        "financing_cf": -1.87,
+        "capex": 0.98,
+        "fcf_direct": 8.13,
+        "fcff": 8.13,
+        "share_buybacks": 0.0
+      },
+      "2023": {
+        "operating_cf": 5.64,
+        "investing_cf": 7.38,
+        "financing_cf": -11.62,
+        "capex": 1.83,
+        "fcf_direct": 3.81,
+        "fcff": 3.81,
+        "share_buybacks": -10.04
+      },
+      "2024": {
+        "operating_cf": 28.09,
+        "investing_cf": -10.57,
+        "financing_cf": -13.63,
+        "capex": 1.07,
+        "fcf_direct": 27.02,
+        "fcff": 27.02,
+        "share_buybacks": -9.53
+      },
+      "2025": {
+        "operating_cf": 64.09,
+        "investing_cf": -20.42,
+        "financing_cf": -42.36,
+        "capex": 3.24,
+        "fcf_direct": 60.85,
+        "fcff": 64.5,
+        "share_buybacks": -33.71
+      }
+    }
+  },
+  "valorisation_football_field": {
+    "cours_reference_actuel": 140.0,
+    "methodes": [
+      {
+        "methode": "Cours Historique (52 semaines)",
+        "borne_basse": 90.0,
+        "borne_haute": 153.0,
+        "hypotheses": "Plus bas / Plus haut 12 mois"
+      },
+      {
+        "methode": "Multiples Comparables (Peer Group)",
+        "borne_basse": 124.5,
+        "borne_haute": 174.3,
+        "hypotheses": "EPS estimé 4.15$ | PER 30.0x - 42.0x"
+      },
+      {
+        "methode": "Flux Actualisés (DCF)",
+        "borne_basse": 92.4,
+        "borne_haute": 138.6,
+        "hypotheses": "FCF +16.0%/an | g = 3.5% | WACC 8.8% - 10.5%"
+      }
+    ]
+  }
+}
