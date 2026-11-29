@@ -15,7 +15,7 @@
             padding: 20px;
         }
         .audit-container {
-            max-width: 960px;
+            max-width: 980px;
             margin: 0 auto;
             border: 1px solid #00ff41;
             padding: 30px;
@@ -34,7 +34,17 @@
         .audit-subtitle {
             font-size: 13px;
             color: #00b32d;
-            margin-top: 5px;
+            margin-top: 6px;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px dashed #005916;
+            font-size: 12px;
+            color: #a3ffb8;
         }
         .section-box {
             border: 1px solid #008f24;
@@ -47,8 +57,11 @@
             font-weight: bold;
             border-bottom: 1px dashed #008f24;
             padding-bottom: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         .swot-grid {
             display: grid;
@@ -58,6 +71,7 @@
         .swot-item {
             border: 1px solid #005916;
             padding: 12px;
+            line-height: 1.5;
         }
         table {
             width: 100%;
@@ -78,14 +92,103 @@
             background-color: rgba(0, 255, 65, 0.12);
             color: #ffffff;
         }
+        tr:hover td {
+            background-color: rgba(0, 255, 65, 0.06);
+        }
         .pos { color: #00ff41; font-weight: bold; }
         .neg { color: #ff3333; font-weight: bold; }
+
+        /* Onglets pour les 3 états financiers détaillés */
+        .tab-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: transparent;
+            border: 1px solid #008f24;
+            color: #00ff41;
+            padding: 7px 14px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background-color: rgba(0, 255, 65, 0.2);
+            border-color: #00ff41;
+            color: #ffffff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Football Field Chart style Terminal */
+        .ff-chart-box {
+            border: 1px solid #005916;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        .ff-row {
+            margin-bottom: 14px;
+        }
+        .ff-label {
+            font-size: 12px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            color: #ffffff;
+        }
+        .ff-track {
+            position: relative;
+            height: 22px;
+            background-color: rgba(0, 255, 65, 0.06);
+            border: 1px solid #005916;
+            width: 100%;
+        }
+        .ff-bar {
+            position: absolute;
+            top: 2px;
+            bottom: 2px;
+            background-color: rgba(0, 255, 65, 0.35);
+            border: 1px solid #00ff41;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+        .ff-ref-line {
+            position: absolute;
+            top: -4px;
+            bottom: -4px;
+            width: 2px;
+            background-color: #ff3333;
+            z-index: 5;
+        }
+        .ff-legend {
+            font-size: 11px;
+            color: #ff3333;
+            margin-top: 8px;
+            text-align: right;
+        }
+
         .verdict-banner {
             border: 1px solid #00ff41;
             background-color: rgba(0, 255, 65, 0.1);
             padding: 15px;
             font-weight: bold;
             margin-top: 10px;
+            line-height: 1.6;
         }
         .controls-bar {
             display: flex;
@@ -112,36 +215,47 @@
             color: #000000;
         }
 
+        /* =========================================================
+           MODE IMPRESSION / EXPORT PDF PROPRE
+           ========================================================= */
         @media print {
             body { background-color: #ffffff !important; color: #111111 !important; font-family: Arial, sans-serif !important; padding: 0; }
             .audit-container { border: none !important; background: #ffffff !important; padding: 0; max-width: 100%; }
             .audit-header { border-bottom: 2px solid #111111 !important; }
-            .audit-subtitle { color: #555555 !important; }
+            .audit-subtitle, .meta-grid { color: #444444 !important; }
             .section-box { border: 1px solid #cccccc !important; background: #ffffff !important; page-break-inside: avoid; }
             .section-title { color: #000000 !important; border-bottom: 1px solid #cccccc !important; }
-            .swot-item { border: 1px solid #dddddd !important; }
+            .swot-item, .ff-chart-box { border: 1px solid #dddddd !important; background: #ffffff !important; }
+            .ff-label { color: #000000 !important; }
+            .ff-track { background: #f2f2f2 !important; border: 1px solid #bbbbbb !important; }
+            .ff-bar { background: #1B365D !important; color: #ffffff !important; border: none !important; }
             th { background-color: #f0f0f0 !important; color: #000000 !important; border: 1px solid #bbbbbb !important; }
             td { border: 1px solid #cccccc !important; color: #111111 !important; }
             .pos { color: #0a7a28 !important; }
             .neg { color: #c91c1c !important; }
+            .tab-content { display: block !important; margin-bottom: 18px; }
+            .tab-bar, .no-print { display: none !important; }
             .verdict-banner { border: 2px solid #111111 !important; background-color: #f7f7f7 !important; color: #000000 !important; }
-            .no-print { display: none !important; }
         }
     </style>
 </head>
 <body>
 
     <div class="audit-container" id="report-root">
+        <!-- EN-TÊTE & MÉTADONNÉES JSON -->
         <div class="audit-header">
             <div class="audit-title" id="rep-title">LOADING AUDIT FROM JSON...</div>
             <div class="audit-subtitle" id="rep-subtitle"></div>
+            <div class="meta-grid" id="rep-meta-grid"></div>
         </div>
 
+        <!-- 1. MODÈLE ÉCONOMIQUE -->
         <div class="section-box">
             <div class="section-title">1. EXECUTIVE SUMMARY & BUSINESS MODEL</div>
-            <p id="rep-bm"></p>
+            <p id="rep-bm" style="line-height: 1.6;"></p>
         </div>
 
+        <!-- 2. ANALYSE SWOT -->
         <div class="section-box">
             <div class="section-title">2. STRATEGIC SWOT ANALYSIS</div>
             <div class="swot-grid">
@@ -152,11 +266,15 @@
             </div>
         </div>
 
+        <!-- 3. SYNTHÈSE DES DONNÉES FINANCIÈRES (JSON: synthese_financiere) -->
         <div class="section-box">
-            <div class="section-title">3. FINANCIAL STATEMENTS & SYNTHESIS (2022–2025)</div>
+            <div class="section-title">
+                <span>3. FINANCIAL SYNTHESIS (2022–2025)</span>
+                <span id="rep-unit-badge" style="font-size: 11px; color: #00ff41;"></span>
+            </div>
             <table>
                 <thead>
-                    <tr>
+                    <tr id="synth-table-head">
                         <th>FINANCIAL METRIC</th>
                         <th>2022</th>
                         <th>2023</th>
@@ -167,20 +285,76 @@
                 </thead>
                 <tbody id="rep-table-body"></tbody>
             </table>
-            <p style="margin-top: 15px;" id="rep-fin-analysis"></p>
+            <p style="margin-top: 15px; line-height: 1.6;" id="rep-fin-analysis"></p>
         </div>
 
+        <!-- 4. VALORISATION & FOOTBALL FIELD (JSON: valorisation_football_field) -->
         <div class="section-box">
-            <div class="section-title">4. CAPITAL ALLOCATION & VALUATION (FOOTBALL FIELD)</div>
-            <p><strong>Shareholder Return:</strong> <span id="rep-cap"></span></p>
-            <p><strong>Valuation & Peers:</strong> <span id="rep-val"></span></p>
+            <div class="section-title">
+                <span>4. VALUATION & FOOTBALL FIELD ANALYSIS</span>
+                <span id="rep-ref-price" style="font-size: 12px; color: #ff3333;"></span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>VALUATION METHODOLOGY</th>
+                        <th style="text-align: left;">KEY ASSUMPTIONS</th>
+                        <th>LOW BOUND ($)</th>
+                        <th>HIGH BOUND ($)</th>
+                    </tr>
+                </thead>
+                <tbody id="ff-table-body"></tbody>
+            </table>
+
+            <!-- Visualisation graphique Football Field -->
+            <div class="ff-chart-box" id="ff-visual-container"></div>
         </div>
 
+        <!-- 5. ANNEXES DES 3 ÉTATS FINANCIERS DÉTAILLÉS (JSON: etats_financiers_detailles) -->
+        <div class="section-box" id="detailed-statements-box">
+            <div class="section-title">5. DETAILED FINANCIAL STATEMENTS (2022–2025)</div>
+            <div class="tab-bar">
+                <button class="tab-btn active" onclick="switchTab('tab-inc', this)">[1] INCOME STATEMENT</button>
+                <button class="tab-btn" onclick="switchTab('tab-bs', this)">[2] BALANCE SHEET</button>
+                <button class="tab-btn" onclick="switchTab('tab-cf', this)">[3] CASH FLOWS</button>
+            </div>
+
+            <div id="tab-inc" class="tab-content active">
+                <table>
+                    <thead>
+                        <tr><th>INCOME STATEMENT ITEM</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+                    </thead>
+                    <tbody id="tbody-inc"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-bs" class="tab-content">
+                <table>
+                    <thead>
+                        <tr><th>BALANCE SHEET ITEM</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+                    </thead>
+                    <tbody id="tbody-bs"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-cf" class="tab-content">
+                <table>
+                    <thead>
+                        <tr><th>CASH FLOW ITEM</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+                    </thead>
+                    <tbody id="tbody-cf"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 6. CONCLUSION & VERDICT -->
         <div class="section-box">
-            <div class="section-title">5. ANALYST THESIS & FINAL VERDICT</div>
+            <div class="section-title">6. ANALYST THESIS & FINAL VERDICT</div>
+            <p style="line-height: 1.6;"><strong>Capital Allocation:</strong> <span id="rep-cap"></span></p>
             <div class="verdict-banner" id="rep-verdict"></div>
         </div>
 
+        <!-- BOUTONS DE CONTRÔLE -->
         <div class="controls-bar no-print">
             <a href="javascript:history.back()" class="btn-terminal">&lt; RETURN TO MODULE</a>
             <button onclick="window.print()" class="btn-terminal">[↓] DOWNLOAD / SAVE AS PDF</button>
@@ -192,62 +366,186 @@
         const params = new URLSearchParams(window.location.search);
         const ticker = params.get("ticker") || "MCD";
 
+        // Dictionnaire des libellés propres pour les états financiers détaillés
+        const labelsMap = {
+            // Income Statement
+            revenues: "Total Revenues ($B)",
+            ebitda: "EBITDA ($B)",
+            ebit: "Operating Income / EBIT ($B)",
+            net_finance_expense: "Net Finance Income/Expense ($B)",
+            pretax_income: "Pretax Income ($B)",
+            tax: "Provision for Income Tax ($B)",
+            net_income: "Net Income ($B)",
+            dps: "Dividend Per Share / DPS ($)",
+            diluted_eps: "Diluted EPS ($)",
+            // Balance Sheet
+            cash: "Cash & Equivalents ($B)",
+            current_assets: "Total Current Assets ($B)",
+            non_current_assets: "Total Non-Current Assets ($B)",
+            total_assets: "Total Assets ($B)",
+            total_liabilities: "Total Liabilities ($B)",
+            total_equity: "Total Equity ($B)",
+            total_debt: "Total Debt ($B)",
+            net_debt: "Net Debt ($B)",
+            invested_capital: "Invested Capital ($B)",
+            // Cash Flows
+            operating_cf: "Operating Cash Flow ($B)",
+            investing_cf: "Investing Cash Flow ($B)",
+            financing_cf: "Financing Cash Flow ($B)",
+            capex: "Capital Expenditure / CapEx ($B)",
+            fcf_direct: "Free Cash Flow Direct ($B)",
+            fcff: "Free Cash Flow to Firm / FCFF ($B)",
+            share_buybacks: "Share Buybacks ($B)"
+        };
+
         if (ticker === "MCD") {
-            // Chargement direct depuis ton fichier JSON généré par Python
             fetch('mcdonalds_analyse_2026.json')
-                .then(res => res.json())
-                .then(jsonData => {
-                    renderJSONAudit(jsonData);
+                .then(res => {
+                    if (!res.ok) throw new Error("Erreur HTTP " + res.status);
+                    return res.json();
                 })
+                .then(jsonData => renderFullJSONReport(jsonData))
                 .catch(err => {
-                    console.warn("JSON non trouvé, bascule sur companiesData", err);
+                    console.warn("Bascule sur les données locales JS :", err);
                     renderJSDataAudit(ticker);
                 });
         } else {
             renderJSDataAudit(ticker);
         }
 
-        function renderJSONAudit(data) {
-            document.title = `Audit Report - McDonald's Corp (MCD)`;
-            document.getElementById("rep-title").innerText = `FULL FINANCIAL AUDIT : MCDONALD'S CORP (MCD)`;
-            document.getElementById("rep-subtitle").innerText = `NYSE: MCD // CONSUMER DISCRETIONARY & RESTAURANT QSR // PERIOD: 2022–2025 (EDITION ${data.meta.annee_edition})`;
-            
-            document.getElementById("rep-bm").innerText = "McDonald's operates a highly resilient hybrid model combining a powerful real estate portfolio (sub-leasing land/buildings to franchisees with rents indexed to sales) and a franchise-heavy structure (>90% franchised restaurants), ensuring robust inflation protection and high recurring cash flows across US, IOM, and IDL segments.";
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
 
-            document.getElementById("swot-s").innerText = "Global brand equity, standardized operations, strategic real estate portfolio generating stable rental income, massive economies of scale.";
-            document.getElementById("swot-w").innerText = "Public perception tied to ultra-processed foods, vulnerability to minimum wage hikes in developed markets.";
-            document.getElementById("swot-o").innerText = "Digital transformation (apps, kiosks, loyalty programs), delivery expansion, menu innovation.";
-            document.getElementById("swot-t").innerText = "Inflationary pressures on commodities (beef, energy), tightening health and environmental regulations, intense competition.";
+        function renderFullJSONReport(data) {
+            const meta = data.meta;
+            document.title = `Audit Report - ${meta.entreprise} (${meta.ticker})`;
+            document.getElementById("rep-title").innerText = `FULL FINANCIAL AUDIT : ${meta.entreprise.toUpperCase()} (${meta.ticker})`;
+            document.getElementById("rep-subtitle").innerText = `${meta.bourse}: ${meta.ticker} // ${meta.secteur.toUpperCase()} // EDITION ${meta.annee_edition}`;
+            document.getElementById("rep-unit-badge").innerText = `[UNIT: ${meta.unite_etats_financiers.toUpperCase()}]`;
 
-            // Remplissage du tableau depuis la clé synthese_financiere du JSON
-            const tbody = document.getElementById("rep-table-body");
-            tbody.innerHTML = "";
+            // Affichage de toutes les métadonnées JSON
+            document.getElementById("rep-meta-grid").innerHTML = `
+                <div><strong>HQ:</strong> ${meta.siege_social}</div>
+                <div><strong>EXCHANGE:</strong> ${meta.bourse} (${meta.ticker})</div>
+                <div><strong>CURRENCY:</strong> ${meta.devise}</div>
+                <div><strong>GENERATED:</strong> ${meta.date_generation}</div>
+            `;
+
+            // Section 1 & 2
+            document.getElementById("rep-bm").innerText = "McDonald's operates a highly resilient hybrid model combining a powerful real estate portfolio (sub-leasing land/buildings to franchisees with rents indexed to sales, representing 60–70% of franchisee revenue) and a franchise-heavy structure (>90% franchised restaurants), ensuring robust inflation protection and high recurring cash flows across US, IOM, and IDL segments.";
+            document.getElementById("swot-s").innerText = "Global brand equity, standardized products/services, strategic real estate portfolio generating stable rental income, massive economies of scale.";
+            document.getElementById("swot-w").innerText = "Public perception tied to ultra-processed foods, high vulnerability to minimum wage hikes in North America and Europe.";
+            document.getElementById("swot-o").innerText = "Digital transformation (mobile apps, kiosks, loyalty programs driving ticket size), continuous home delivery expansion (Uber Eats, DoorDash), CosMc's.";
+            document.getElementById("swot-t").innerText = "Inflationary pressures (beef, poultry, wheat, energy), tightening health/environmental regulations, fierce competition (Chick-fil-A, Chipotle, Shake Shack).";
+
+            // Section 3 : Synthèse financière (synthese_financiere)
+            const tbodySynth = document.getElementById("rep-table-body");
+            tbodySynth.innerHTML = "";
             data.synthese_financiere.indicateurs.forEach(ind => {
                 const varPct = ind.variation_22_25_pct;
                 const isNeg = varPct < 0;
                 const tr = document.createElement("tr");
                 tr.innerHTML = `
                     <td>${ind.nom}</td>
-                    <td>$${ind.valeurs[0]}B</td>
-                    <td>$${ind.valeurs[1]}B</td>
-                    <td>$${ind.valeurs[2]}B</td>
-                    <td>$${ind.valeurs[3]}B</td>
-                    <td class="${isNeg ? 'neg' : 'pos'}">${isNeg ? '' : '+'}${varPct}%</td>
+                    <td>${ind.valeurs[0].toFixed(2)}</td>
+                    <td>${ind.valeurs[1].toFixed(2)}</td>
+                    <td>${ind.valeurs[2].toFixed(2)}</td>
+                    <td>${ind.valeurs[3].toFixed(2)}</td>
+                    <td class="${isNeg ? 'neg' : 'pos'}">${isNeg ? '' : '+'}${varPct.toFixed(1)}%</td>
                 `;
-                tbody.appendChild(tr);
+                tbodySynth.appendChild(tr);
             });
 
-            document.getElementById("rep-fin-analysis").innerText = "Operating Income and Cash Flows show strong resilience over 2022-2025, supported by rental income indexation and optimized franchise cost structures.";
-            document.getElementById("rep-cap").innerText = "Dividend Aristocrat status with continuous growth, solid payout ratio, and active share buyback programs supporting EPS accretion.";
-            document.getElementById("rep-val").innerText = "Valuation supported by DCF and comparable multiples (PER 22x-25x), aligning with historical ranges and superior EBITDA margins (>40-45%).";
-            document.getElementById("rep-verdict").innerText = "VERDICT : FAIRLY VALUED / CORE HOLDING — Premium valuation justified by defensive cash generation and real estate backing.";
+            document.getElementById("rep-fin-analysis").innerText = "Operating Income (EBIT) grew +37.9% ($8.99B to $12.40B), while Net Income rose +38.5% ($8.56B in 2025), proving robust franchise margin resilience. Operating Cash Flow surged +42.8% to $10.55B. Despite a +77.4% increase in CapEx ($3.37B) for digital network modernization, Free Cash Flow (FCFF) remains solid at $8.32B (+17.3%). Cash reserves declined (-70.0%) due to active cash redeployment toward share buybacks and dividends.";
+
+            // Section 4 : Valorisation & Football Field (valorisation_football_field)
+            const valData = data.valorisation_football_field;
+            const refPrice = valData.cours_reference_actuel;
+            document.getElementById("rep-ref-price").innerText = `[CURRENT REF PRICE: $${refPrice.toFixed(2)}]`;
+
+            const ffBody = document.getElementById("ff-table-body");
+            const ffChart = document.getElementById("ff-visual-container");
+            ffBody.innerHTML = "";
+            ffChart.innerHTML = "";
+
+            const minScale = 220;
+            const maxScale = 360;
+            const span = maxScale - minScale;
+            const refPosPct = ((refPrice - minScale) / span) * 100;
+
+            valData.methodes.forEach(m => {
+                const hypText = m.hypothèses || m.hypotheses || "";
+                // Ligne tableau
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${m.methode}</td>
+                    <td style="text-align: left; font-weight: normal;">${hypText}</td>
+                    <td>$${m.borne_basse.toFixed(2)}</td>
+                    <td>$${m.borne_haute.toFixed(2)}</td>
+                `;
+                ffBody.appendChild(tr);
+
+                // Barre graphique Football Field
+                const leftPct = Math.max(0, ((m.borne_basse - minScale) / span) * 100);
+                const widthPct = Math.min(100 - leftPct, ((m.borne_haute - m.borne_basse) / span) * 100);
+
+                ffChart.innerHTML += `
+                    <div class="ff-row">
+                        <div class="ff-label">
+                            <span><strong>${m.methode}</strong></span>
+                            <span>$${m.borne_basse.toFixed(0)} — $${m.borne_haute.toFixed(0)}</span>
+                        </div>
+                        <div class="ff-track">
+                            <div class="ff-ref-line" style="left: ${refPosPct}%;" title="Ref Price: $${refPrice}"></div>
+                            <div class="ff-bar" style="left: ${leftPct}%; width: ${widthPct}%;">
+                                <span>$${m.borne_basse.toFixed(0)}</span>
+                                <span>$${m.borne_haute.toFixed(0)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            ffChart.innerHTML += `<div class="ff-legend">| RED VERTICAL MARKER = CURRENT REFERENCE SHARE PRICE ($${refPrice.toFixed(2)})</div>`;
+
+            // Section 5 : États financiers détaillés (etats_financiers_detailles)
+            fillDetailedTable("tbody-inc", data.etats_financiers_detailles.income_statement);
+            fillDetailedTable("tbody-bs", data.etats_financiers_detailles.balance_sheet);
+            fillDetailedTable("tbody-cf", data.etats_financiers_detailles.cash_flows);
+
+            // Section 6 : Conclusion
+            document.getElementById("rep-cap").innerText = "Dividend Aristocrat status (DPS rising from $5.66 in 2022 to $7.25 in 2025, ~2.2%–2.5% yield, 50–60% payout ratio) combined with consistent share buybacks ($2.06B–$3.90B/year) supporting EPS accretion.";
+            document.getElementById("rep-verdict").innerText = "VERDICT : FAIRLY VALUED / CORE HOLDING — Trading at historical P/E multiples of 22x–25x, McDonald's defensive real estate backing, inflation protection, and $8.32B FCF generation make it an essential core portfolio holding.";
+        }
+
+        function fillDetailedTable(tbodyId, statementObj) {
+            const tbody = document.getElementById(tbodyId);
+            tbody.innerHTML = "";
+            const years = ["2022", "2023", "2024", "2025"];
+            const keys = Object.keys(statementObj["2022"]);
+
+            keys.forEach(key => {
+                const tr = document.createElement("tr");
+                const label = labelsMap[key] || key;
+                let cellsHtml = `<td>${label}</td>`;
+                years.forEach(yr => {
+                    const val = statementObj[yr][key];
+                    const formatted = (key === "dps" || key === "diluted_eps") ? `$${val.toFixed(2)}` : val.toFixed(2);
+                    cellsHtml += `<td>${formatted}</td>`;
+                });
+                tr.innerHTML = cellsHtml;
+                tbody.appendChild(tr);
+            });
         }
 
         function renderJSDataAudit(t) {
             const company = companiesData.find(c => c.ticker === t);
             if (company && company.reportData) {
                 const r = company.reportData;
-                document.title = `Audit Report - ${company.name} (${company.ticker})`;
+                document.getElementById("detailed-statements-box").style.display = "none";
                 document.getElementById("rep-title").innerText = `FULL FINANCIAL AUDIT : ${company.name.toUpperCase()} (${company.ticker})`;
                 document.getElementById("rep-subtitle").innerText = r.subtitle;
                 document.getElementById("rep-bm").innerText = r.businessModel;
@@ -265,7 +563,6 @@
                 });
                 document.getElementById("rep-fin-analysis").innerText = r.financialAnalysis;
                 document.getElementById("rep-cap").innerText = r.capitalAllocation;
-                document.getElementById("rep-val").innerText = r.valuation;
                 document.getElementById("rep-verdict").innerText = `VERDICT : ${r.conclusion}`;
             } else {
                 document.getElementById("report-root").innerHTML = "<h2>[ERROR] FULL AUDIT DATA NOT FOUND.</h2><a href='javascript:history.back()' class='btn-terminal'>&lt; GO BACK</a>";
@@ -274,12 +571,3 @@
     </script>
 </body>
 </html>
-```[cite: 6]
-
----
-
-### 2. Vérification des autres fichiers
-* **`financial-analysis.html`**[cite: 5] et **`financial-analysis-style.css`**[cite: 8] n'ont pas besoin d'être modifiés car ils gèrent déjà l'affichage principal et le design du terminal sans encombre.
-* **`financial-analysis-data.js`**[cite: 7] continue de alimenter la liste de sélection des entreprises du tableau de bord.
-
-Avec cette modification, ton fichier `mcdonalds_analyse_2026.json` est directement consommé par la page de rapport d'audit dès que l'utilisateur clique sur McDonald's, garantissant une synchronisation parfaite entre ton script Python et ton site internet.
