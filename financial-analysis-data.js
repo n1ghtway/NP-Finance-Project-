@@ -8,8 +8,8 @@ const companiesData = [
         "verdict": "BUY / STRONG",
         "metrics": "Revenue: $383.2B | Net Margin: 25.3% | PER: 28.4",
         "summary": "Massive cash reserve and strong services resilience. Consistent growth despite hardware slowdown.",
-        "hasFullReport": false,
-        "reportNote": "Full audit report not available for now."
+        "hasFullReport": true,
+        "reportNote": "Full audit report available."
     },
     {
         "ticker": "MSFT",
@@ -20,8 +20,8 @@ const companiesData = [
         "verdict": "QUALITY GROWTH / CORE",
         "metrics": "Revenue: $245.1B | Net Margin: 35.6% | PER: 32.1",
         "summary": "High recurring SaaS/Cloud revenues and early lead in enterprise generative AI via Azure and Copilot.",
-        "hasFullReport": false,
-        "reportNote": "Full audit report not available for now."
+        "hasFullReport": true,
+        "reportNote": "Full audit report available."
     },
     {
         "ticker": "NVDA",
@@ -32,8 +32,8 @@ const companiesData = [
         "verdict": "HIGH GROWTH / VOLATILE",
         "metrics": "Revenue: $96.3B | Net Margin: 49.0% | PER: 45.0",
         "summary": "Near-monopoly in AI training chips locked in by the proprietary CUDA software ecosystem.",
-        "hasFullReport": false,
-        "reportNote": "Full audit report not available for now."
+        "hasFullReport": true,
+        "reportNote": "Full audit report available."
     },
     {
         "ticker": "ASML",
@@ -44,8 +44,8 @@ const companiesData = [
         "verdict": "MONOPOLY GROWTH / HOLD",
         "metrics": "Revenue: €27.6B | Net Margin: 28.2% | PER: 38.4",
         "summary": "Absolute technological monopoly in EUV lithography systems essential for advanced sub-2nm chip manufacturing.",
-        "hasFullReport": false,
-        "reportNote": "Full audit report not available for now."
+        "hasFullReport": true,
+        "reportNote": "Full audit report available."
     },
     {
         "ticker": "AMZN",
@@ -56,8 +56,8 @@ const companiesData = [
         "verdict": "REINVESTING GROWTH / BUY",
         "metrics": "Revenue: $574.8B | Net Margin: 7.2% | PER: 41.2",
         "summary": "Dual powerhouse combining global automated logistics and ultra-profitable AWS cloud infrastructure.",
-        "hasFullReport": false,
-        "reportNote": "Full audit report not available for now."
+        "hasFullReport": true,
+        "reportNote": "Full audit report available."
     },
     {
         "ticker": "TSLA",
@@ -68,8 +68,8 @@ const companiesData = [
         "verdict": "HOLD / VOLATILE",
         "metrics": "Revenue: $96.7B | Net Margin: 11.2% | PER: 62.1",
         "summary": "Margin compression following vehicle price cuts. Strong long-term AI potential and energy storage growth.",
-        "hasFullReport": false,
-        "reportNote": "Full audit report not available for now."
+        "hasFullReport": true,
+        "reportNote": "Full audit report available."
     },
     {
         "ticker": "MC.PA",
@@ -80,8 +80,8 @@ const companiesData = [
         "verdict": "BUY / SOLID",
         "metrics": "Revenue: €86.2B | Net Margin: 17.6% | PER: 23.5",
         "summary": "Undisputed luxury leader with high pricing power across 75+ prestigious Maisons and excellent capital return.",
-        "hasFullReport": false,
-        "reportNote": "Full audit report not available for now."
+        "hasFullReport": true,
+        "reportNote": "Full audit report available."
     },
     {
         "ticker": "MCD",
@@ -128,8 +128,8 @@ const companiesData = [
         "verdict": "DEFENSIVE / DIVIDEND KING",
         "metrics": "Revenue: $45.8B | Net Margin: 23.1% | PER: 24.2",
         "summary": "Unrivaled global distribution network and concentrate model supporting 60+ consecutive years of dividend hikes.",
-        "hasFullReport": false,
-        "reportNote": "Full audit report not available for now."
+        "hasFullReport": true,
+        "reportNote": "Full audit report available."
     },
     {
         "ticker": "JPM",
@@ -140,8 +140,8 @@ const companiesData = [
         "verdict": "BUY / FORTRESS BALANCE SHEET",
         "metrics": "Revenue: >$158B | Net Margin: 33.6% | PER: 12.8",
         "summary": "Global universal banking leader with strong fortress balance sheet, diversified revenue streams, and crisis M&A capacity.",
-        "hasFullReport": false,
-        "reportNote": "Full audit report not available for now."
+        "hasFullReport": true,
+        "reportNote": "Full audit report available."
     }
 ];
 
@@ -166,3 +166,4 @@ document.addEventListener("DOMContentLoaded", function() {
             updateDateElement.textContent = "OFFLINE";
         });
 });
+```[cite: 12]
