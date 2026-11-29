@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/png" href="Fin-logo.ico">
+    <link rel="icon" type="image/png" href="./Fin-logo.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Full Financial Audit - Terminal</title>
-    <link rel="stylesheet" href="style-intro.css">
+    <link rel="stylesheet" href="./style-intro.css">
     <style>
         body {
             background-color: #050505;
@@ -98,7 +98,6 @@
         .pos { color: #00ff41; font-weight: bold; }
         .neg { color: #ff3333; font-weight: bold; }
 
-        /* Onglets pour les 3 états financiers détaillés */
         .tab-bar {
             display: flex;
             gap: 10px;
@@ -128,7 +127,6 @@
             display: block;
         }
 
-        /* Football Field Chart style Terminal */
         .ff-chart-box {
             border: 1px solid #005916;
             padding: 15px;
@@ -239,20 +237,17 @@
 <body>
 
     <div class="audit-container" id="report-root">
-        <!-- EN-TÊTE & MÉTADONNÉES JSON -->
         <div class="audit-header">
             <div class="audit-title" id="rep-title">LOADING AUDIT FROM JSON...</div>
             <div class="audit-subtitle" id="rep-subtitle"></div>
             <div class="meta-grid" id="rep-meta-grid"></div>
         </div>
 
-        <!-- 1. MODÈLE ÉCONOMIQUE -->
         <div class="section-box">
             <div class="section-title">1. EXECUTIVE SUMMARY & BUSINESS MODEL</div>
             <p id="rep-bm" style="line-height: 1.6;"></p>
         </div>
 
-        <!-- 2. ANALYSE SWOT -->
         <div class="section-box">
             <div class="section-title">2. STRATEGIC SWOT ANALYSIS</div>
             <div class="swot-grid">
@@ -263,7 +258,6 @@
             </div>
         </div>
 
-        <!-- 3. SYNTHÈSE DES DONNÉES FINANCIÈRES -->
         <div class="section-box">
             <div class="section-title">
                 <span>3. FINANCIAL SYNTHESIS (2022–2025)</span>
@@ -285,7 +279,6 @@
             <p style="margin-top: 15px; line-height: 1.6;" id="rep-fin-analysis"></p>
         </div>
 
-        <!-- 4. VALORISATION & FOOTBALL FIELD -->
         <div class="section-box">
             <div class="section-title">
                 <span>4. VALUATION & FOOTBALL FIELD ANALYSIS</span>
@@ -306,7 +299,6 @@
             <div class="ff-chart-box" id="ff-visual-container"></div>
         </div>
 
-        <!-- 5. ANNEXES DES 3 ÉTATS FINANCIERS DÉTAILLÉS -->
         <div class="section-box" id="detailed-statements-box">
             <div class="section-title">5. DETAILED FINANCIAL STATEMENTS (2022–2025)</div>
             <div class="tab-bar">
@@ -343,7 +335,6 @@
             </div>
         </div>
 
-        <!-- 6. CONCLUSION & VERDICT -->
         <div class="section-box">
             <div class="section-title">6. ANALYST THESIS & FINAL VERDICT</div>
             <p style="line-height: 1.6;"><strong>Capital Allocation:</strong> <span id="rep-cap"></span></p>
@@ -356,28 +347,27 @@
         </div>
     </div>
 
-    <script src="financial-analysis-data.js"></script>
+    <script src="./financial-analysis-data.js"></script>
     <script>
         const params = new URLSearchParams(window.location.search);
         const ticker = params.get("ticker") || "MCD";
 
-        // Dictionnaire de correspondance entre le Ticker et le nom exact de ton fichier JSON
-const jsonFilesMap = {
-    "AMZN": "amazon_analyse_2026.json",
-    "AAPL": "apple_analyse_2026.json",
-    "ASML": "asml_analyse_2026.json",
-    "KO": "cocacola_analyse_2026.json",
-    "JPM": "jpmorgan_analyse_2026.json",
-    "MC": "lvmh_analyse_2026.json", // ou "LVMH" selon le ticker utilisé dans ton dashboard
-    "MCD": "mcdonalds_analyse_2026.json",
-    "MSFT": "microsoft_analyse_2026.json",
-    "NVDA": "nvidia_analyse_2026.json",
-    "TSLA": "tesla_analyse_2026.json"
-};
+        const jsonFilesMap = {
+            "AMZN": "./amazon_analyse_2026.json",
+            "AAPL": "./apple_analyse_2026.json",
+            "ASML": "./asml_analyse_2026.json",
+            "KO": "./cocacola_analyse_2026.json",
+            "JPM": "./jpmorgan_analyse_2026.json",
+            "MC.PA": "./lvmh_analyse_2026.json",
+            "MC": "./lvmh_analyse_2026.json",
+            "MCD": "./mcdonalds_analyse_2026.json",
+            "MSFT": "./microsoft_analyse_2026.json",
+            "NVDA": "./nvidia_analyse_2026.json",
+            "TSLA": "./tesla_analyse_2026.json"
+        };
 
-        const jsonFile = jsonFilesMap[ticker] || `${ticker.toLowerCase()}_analyse_2026.json`;
+        const jsonFile = jsonFilesMap[ticker] || `./${ticker.toLowerCase()}_analyse_2026.json`;
 
-        // Dictionnaire universel des libellés pour les états financiers détaillés
         const labelsMap = {
             revenues: "Total Revenues ($B)",
             ebitda: "EBITDA ($B)",
@@ -406,7 +396,6 @@ const jsonFilesMap = {
             share_buybacks: "Share Buybacks ($B)"
         };
 
-        // Chargement dynamique du JSON correspondant au ticker
         fetch(jsonFile)
             .then(res => {
                 if (!res.ok) throw new Error("Fichier JSON introuvable : " + jsonFile);
@@ -439,86 +428,87 @@ const jsonFilesMap = {
                 <div><strong>GENERATED:</strong> ${meta.date_generation}</div>
             `;
 
-            // Remplissage dynamique des textes descriptifs si présents dans le JSON ou par défaut
-            document.getElementById("rep-bm").innerText = data.resume_ executif || `Detailed business model analysis and core value drivers for ${meta.entreprise}.`;
+            document.getElementById("rep-bm").innerText = data.resume_executif || data.resume || `Detailed business model analysis and core value drivers for ${meta.entreprise}.`;
             document.getElementById("swot-s").innerText = data.swot?.strengths || "Strong market position, robust asset base, and technological or brand leadership.";
             document.getElementById("swot-w").innerText = data.swot?.weaknesses || "Exposure to macroeconomic cycles and cost pressures.";
             document.getElementById("swot-o").innerText = data.swot?.opportunities || "Expansion into emerging digital and high-margin product segments.";
             document.getElementById("swot-t").innerText = data.swot?.threats || "Intense industry competition and regulatory shifts.";
 
-            // Section 3 : Synthèse financière
             const tbodySynth = document.getElementById("rep-table-body");
             tbodySynth.innerHTML = "";
-            data.synthese_financiere.indicateurs.forEach(ind => {
-                const varPct = ind.variation_22_25_pct;
-                const isNeg = varPct < 0;
-                const tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td>${ind.nom}</td>
-                    <td>${ind.valeurs[0].toFixed(2)}</td>
-                    <td>${ind.valeurs[1].toFixed(2)}</td>
-                    <td>${ind.valeurs[2].toFixed(2)}</td>
-                    <td>${ind.valeurs[3].toFixed(2)}</td>
-                    <td class="${isNeg ? 'neg' : 'pos'}">${isNeg ? '' : '+'}${varPct.toFixed(1)}%</td>
-                `;
-                tbodySynth.appendChild(tr);
-            });
+            if (data.synthese_financiere && data.synthese_financiere.indicateurs) {
+                data.synthese_financiere.indicateurs.forEach(ind => {
+                    const varPct = ind.variation_22_25_pct || 0;
+                    const isNeg = varPct < 0;
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${ind.nom}</td>
+                        <td>${ind.valeurs[0] !== undefined ? ind.valeurs[0].toFixed(2) : '-'}</td>
+                        <td>${ind.valeurs[1] !== undefined ? ind.valeurs[1].toFixed(2) : '-'}</td>
+                        <td>${ind.valeurs[2] !== undefined ? ind.valeurs[2].toFixed(2) : '-'}</td>
+                        <td>${ind.valeurs[3] !== undefined ? ind.valeurs[3].toFixed(2) : '-'}</td>
+                        <td class="${isNeg ? 'neg' : 'pos'}">${isNeg ? '' : '+'}${varPct.toFixed(1)}%</td>
+                    `;
+                    tbodySynth.appendChild(tr);
+                });
+            }
 
             document.getElementById("rep-fin-analysis").innerText = "Financial trajectory highlights operational resilience, disciplined cash flow generation, and structured capital deployment.";
 
-            // Section 4 : Valorisation & Football Field
             const valData = data.valorisation_football_field;
-            const refPrice = valData.cours_reference_actuel;
-            document.getElementById("rep-ref-price").innerText = `[CURRENT REF PRICE: $${refPrice.toFixed(2)}]`;
+            if (valData) {
+                const refPrice = valData.cours_reference_actuel || 100;
+                document.getElementById("rep-ref-price").innerText = `[CURRENT REF PRICE: $${refPrice.toFixed(2)}]`;
 
-            const ffBody = document.getElementById("ff-table-body");
-            const ffChart = document.getElementById("ff-visual-container");
-            ffBody.innerHTML = "";
-            ffChart.innerHTML = "";
+                const ffBody = document.getElementById("ff-table-body");
+                const ffChart = document.getElementById("ff-visual-container");
+                ffBody.innerHTML = "";
+                ffChart.innerHTML = "";
 
-            const minScale = refPrice * 0.7;
-            const maxScale = refPrice * 1.3;
-            const span = maxScale - minScale;
-            const refPosPct = ((refPrice - minScale) / span) * 100;
+                const minScale = refPrice * 0.5;
+                const maxScale = refPrice * 1.5;
+                const span = maxScale - minScale;
+                const refPosPct = ((refPrice - minScale) / span) * 100;
 
-            valData.methodes.forEach(m => {
-                const hypText = m.hypotheses || "";
-                const tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td>${m.methode}</td>
-                    <td style="text-align: left; font-weight: normal;">${hypText}</td>
-                    <td>$${m.borne_basse.toFixed(2)}</td>
-                    <td>$${m.borne_haute.toFixed(2)}</td>
-                `;
-                ffBody.appendChild(tr);
+                valData.methodes.forEach(m => {
+                    const hypText = m.hypotheses || "";
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${m.methode}</td>
+                        <td style="text-align: left; font-weight: normal;">${hypText}</td>
+                        <td>$${m.borne_basse.toFixed(2)}</td>
+                        <td>$${m.borne_haute.toFixed(2)}</td>
+                    `;
+                    ffBody.appendChild(tr);
 
-                const leftPct = Math.max(0, ((m.borne_basse - minScale) / span) * 100);
-                const widthPct = Math.min(100 - leftPct, ((m.borne_haute - m.borne_basse) / span) * 100);
+                    const leftPct = Math.max(0, ((m.borne_basse - minScale) / span) * 100);
+                    const widthPct = Math.min(100 - leftPct, ((m.borne_haute - m.borne_basse) / span) * 100);
 
-                ffChart.innerHTML += `
-                    <div class="ff-row">
-                        <div class="ff-label">
-                            <span><strong>${m.methode}</strong></span>
-                            <span>$${m.borne_basse.toFixed(0)} — $${m.borne_haute.toFixed(0)}</span>
-                        </div>
-                        <div class="ff-track">
-                            <div class="ff-ref-line" style="left: ${refPosPct}%;" title="Ref Price: $${refPrice}"></div>
-                            <div class="ff-bar" style="left: ${leftPct}%; width: ${widthPct}%;">
-                                <span>$${m.borne_basse.toFixed(0)}</span>
-                                <span>$${m.borne_haute.toFixed(0)}</span>
+                    ffChart.innerHTML += `
+                        <div class="ff-row">
+                            <div class="ff-label">
+                                <span><strong>${m.methode}</strong></span>
+                                <span>$${m.borne_basse.toFixed(0)} — $${m.borne_haute.toFixed(0)}</span>
+                            </div>
+                            <div class="ff-track">
+                                <div class="ff-ref-line" style="left: ${refPosPct}%;" title="Ref Price: $${refPrice}"></div>
+                                <div class="ff-bar" style="left: ${leftPct}%; width: ${widthPct}%;">
+                                    <span>$${m.borne_basse.toFixed(0)}</span>
+                                    <span>$${m.borne_haute.toFixed(0)}</span>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                `;
-            });
-            ffChart.innerHTML += `<div class="ff-legend">| RED VERTICAL MARKER = CURRENT REFERENCE SHARE PRICE ($${refPrice.toFixed(2)})</div>`;
+                    `;
+                });
+                ffChart.innerHTML += `<div class="ff-legend">| RED VERTICAL MARKER = CURRENT REFERENCE SHARE PRICE ($${refPrice.toFixed(2)})</div>`;
+            }
 
-            // Section 5 : États financiers détaillés
-            fillDetailedTable("tbody-inc", data.etats_financiers_detailles.income_statement);
-            fillDetailedTable("tbody-bs", data.etats_financiers_detailles.balance_sheet);
-            fillDetailedTable("tbody-cf", data.etats_financiers_detailles.cash_flows);
+            if (data.etats_financiers_detailles) {
+                fillDetailedTable("tbody-inc", data.etats_financiers_detailles.income_statement);
+                fillDetailedTable("tbody-bs", data.etats_financiers_detailles.balance_sheet);
+                fillDetailedTable("tbody-cf", data.etats_financiers_detailles.cash_flows);
+            }
 
-            // Section 6 : Conclusion
             document.getElementById("rep-cap").innerText = "Disciplined capital allocation focused on internal reinvestment, operational scaling, and sustainable shareholder returns.";
             document.getElementById("rep-verdict").innerText = `VERDICT : STRATEGIC CORE HOLDING — Comprehensive analysis confirms robust fundamentals and solid long-term growth vectors for ${meta.entreprise}.`;
         }
@@ -526,9 +516,10 @@ const jsonFilesMap = {
         function fillDetailedTable(tbodyId, statementObj) {
             const tbody = document.getElementById(tbodyId);
             tbody.innerHTML = "";
+            if (!statementObj) return;
             const years = ["2022", "2023", "2024", "2025"];
             const firstYearKey = Object.keys(statementObj)[0] || "2022";
-            const keys = Object.keys(statementObj[firstYearKey]);
+            const keys = Object.keys(statementObj[firstYearKey] || {});
 
             keys.forEach(key => {
                 const tr = document.createElement("tr");
@@ -536,7 +527,7 @@ const jsonFilesMap = {
                 let cellsHtml = `<td>${label}</td>`;
                 years.forEach(yr => {
                     const val = statementObj[yr] ? statementObj[yr][key] : 0;
-                    const formatted = (typeof val === "number") ? val.toFixed(2) : val;
+                    const formatted = (typeof val === "number") ? val.toFixed(2) : (val || 0);
                     cellsHtml += `<td>${formatted}</td>`;
                 });
                 tr.innerHTML = cellsHtml;

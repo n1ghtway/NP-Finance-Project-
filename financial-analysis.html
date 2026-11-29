@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/png" href="Fin-logo.ico">
+    <link rel="icon" type="image/png" href="./Fin-logo.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Financial Analysis - Terminal</title>
-    <link rel="stylesheet" href="financial-analysis-style.css">
+    <link rel="stylesheet" href="./financial-analysis-style.css">
     <style>
         .ticker-wrap {
             width: 100%;
@@ -64,15 +64,12 @@
             <div>LAST UPDATED : <span id="update-date">LOADING...</span></div>
         </div>
 
-        <!-- Ticker -->
         <div class="ticker-wrap">
             <div class="ticker-move" id="ticker-content"></div>
         </div>
 
-        <!-- Tableau des entreprises -->
         <div class="section-label">&gt; ANALYZED ENTITIES (LOADED FROM EXTERNAL JS) :</div>
         
-        <!-- Barre de recherche -->
         <div style="margin-bottom: 20px;">
             <input type="text" id="search-input" placeholder="SEARCH BY TICKER, COMPANY NAME OR SECTOR..." 
                    onkeyup="filterCompanies()" 
@@ -92,7 +89,6 @@
             <tbody id="company-list"></tbody>
         </table>
 
-        <!-- Details Panel -->
         <div class="details-panel" id="details-panel">
             <div class="details-header">
                 <span id="detail-title">COMPANY REPORT</span>
@@ -108,7 +104,7 @@
         </div>
 
         <div>
-            <a href="index.html" class="back-link">&lt; RETURN TO MAIN TERMINAL</a>
+            <a href="./index.html" class="back-link">&lt; RETURN TO MAIN TERMINAL</a>
         </div>
 
         <div class="footer" style="margin-top: 20px; color: #00ff41;">
@@ -118,14 +114,14 @@
 
     </div>
 
-    <script src="financial-analysis-data.js"></script>
+    <script src="./financial-analysis-data.js"></script>
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const updateDateElement = document.getElementById("update-date");
             if (!updateDateElement) return;
 
-            fetch('quant_data.json')
+            fetch('./quant_data.json')
                 .then(response => {
                     if (!response.ok) throw new Error("JSON introuvable");
                     return response.json();
@@ -196,13 +192,11 @@
             const toggleBtn = document.getElementById("toggle-details-btn");
             const notAvailableMsg = document.getElementById("report-not-available");
 
-            // Pour autoriser toutes les entreprises qui ont un rapport complet (ou force à true si tu as les JSON)
             if (currentSelectedCompany.hasFullReport) {
                 if (toggleBtn) toggleBtn.style.display = "inline-block";
                 if (notAvailableMsg) notAvailableMsg.style.display = "none";
                 toggleBtn.onclick = () => {
-                    // Redirige vers la page générique "audit-report.html" avec le bon ticker
-                    window.location.href = `audit-report.html?ticker=${currentSelectedCompany.ticker}`;
+                    window.location.href = `./audit-report.html?ticker=${currentSelectedCompany.ticker}`;
                 };
             } else {
                 if (toggleBtn) toggleBtn.style.display = "none";
